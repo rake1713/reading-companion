@@ -46,3 +46,13 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Signing and local env (never commit)
+*.jks
+*.keystore
+android/key.properties
+env/*.local.json
+
+# Release archives and symbols (kept per build, outside git)
+releases/
+build/symbols/
