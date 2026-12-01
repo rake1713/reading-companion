@@ -27,7 +27,9 @@ class ShelfScreen extends StatelessWidget {
     } else if (shown.isEmpty) {
       body = MessageView(
         icon: Icons.bookmark_border,
-        text: 'Your shelf is empty.\nFind a book and add it here.',
+        text: status == null
+            ? 'Your shelf is empty.\nFind a book and add it here.'
+            : 'No books with status "${status.label}".',
         actionLabel: 'Find a book',
         onAction: () => Navigator.of(context).pop(),
       );
