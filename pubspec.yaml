@@ -1,7 +1,7 @@
 name: reading_tracker
 description: "Reading tracker: books from Open Library and my shelf on MockAPI."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.13.2
