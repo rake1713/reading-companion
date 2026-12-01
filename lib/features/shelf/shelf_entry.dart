@@ -1,0 +1,93 @@
+import 'package:reading_tracker/core/api/json.dart';
+import 'package:reading_tracker/features/books/book.dart';
+import 'package:reading_tracker/features/shelf/reading_status.dart';
+
+class ShelfEntry {
+  const ShelfEntry({
+    required this.id,
+    required this.bookKey,
+    required this.title,
+    required this.author,
+    required this.status,
+    required this.pagesRead,
+    required this.totalPages,
+    required this.startedAt,
+    required this.rating,
+    this.review,
+  });
+
+  final String id;
+  final String bookKey;
+  final String title;
+  final String author;
+  final ReadingStatus status;
+  final int pagesRead;
+  final int totalPages;
+  final DateTime startedAt;
+  final int rating;
+  final String? review;
+
+  bool get isNew => id.isEmpty;
+
+  double get progress =>
+      totalPages == 0 ? 0 : (pagesRead / totalPages).clamp(0, 1).toDouble();
+
+  factory ShelfEntry.fromBook(Book book) => ShelfEntry(
+    id: '',
+    bookKey: book.id,
+    title: book.title,
+    author: book.author,
+    status: ReadingStatus.want,
+    pagesRead: 0,
+    totalPages: book.pages ?? 0,
+    startedAt: DateTime.now(),
+    rating: 3,
+  );
+
+  factory ShelfEntry.fromJson(Map<String, dynamic> json) => ShelfEntry(
+    id: read<String>(json, 'id'),
+    bookKey: read<String>(json, 'bookKey'),
+    title: read<String>(json, 'title'),
+    author: read<String>(json, 'author'),
+    status: ReadingStatus.values.byName(read<String>(json, 'status')),
+    pagesRead: read<num>(json, 'pagesRead').toInt(),
+    totalPages: read<num>(json, 'totalPages').toInt(),
+    startedAt: DateTime.parse(read<String>(json, 'startedAt')),
+    rating: read<num>(json, 'rating').toInt(),
+    review: read<String?>(json, 'review'),
+  );
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'bookKey': bookKey,
+    'title': title,
+    'author': author,
+    'status': status.name,
+    'pagesRead': pagesRead,
+    'totalPages': totalPages,
+    'startedAt': startedAt.toIso8601String(),
+    'rating': rating,
+    'review': review,
+  };
+
+  ShelfEntry copyWith({
+    String? id,
+    ReadingStatus? status,
+    int? pagesRead,
+    int? totalPages,
+    DateTime? startedAt,
+    int? rating,
+    String? review,
+  }) => ShelfEntry(
+    id: id ?? this.id,
+    bookKey: bookKey,
+    title: title,
+    author: author,
+    status: status ?? this.status,
+    pagesRead: pagesRead ?? this.pagesRead,
+    totalPages: totalPages ?? this.totalPages,
+    startedAt: startedAt ?? this.startedAt,
+    rating: rating ?? this.rating,
+    review: review ?? this.review,
+  );
+}
