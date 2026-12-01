@@ -29,7 +29,9 @@ Individual Lab 2: I have no partner, so I own every area. The rules below are th
 ## Contributions
 
 ```
-(paste git shortlog -sn here on the day of the defence)
+$ git shortlog -sn
+    39	Rake17
+    10	Ramazan Tanirbergen
 ```
 
 ## Decisions

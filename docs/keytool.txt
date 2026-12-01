@@ -1,0 +1,12 @@
+$ apksigner verify --print-certs releases/1.0.1+2/app-arm64-v8a-release.apk
+Signer #1 certificate DN: CN=Ramazan Tanirbergen, OU=Students, O=KBTU, L=Almaty, C=KZ
+Signer #1 certificate SHA-256 digest: c8e0486d75001799c1c6c347473bfa4f9b9a9cef6f51a8e0859a30f97bf63ea8
+Signer #1 certificate SHA-1 digest: 3f862d960acbc2d0f113366fd9bd56516e3a40f9
+Signer #1 certificate MD5 digest: b14ad417086663c2ce978a8c2b22be7d
+
+$ keytool -list -v -keystore ~/reading-upload-keystore.jks | grep -E "Alias|Owner|Issuer|Valid|SHA256"
+Alias name: upload
+Owner: CN=Ramazan Tanirbergen, OU=Students, O=KBTU, L=Almaty, C=KZ
+Issuer: CN=Ramazan Tanirbergen, OU=Students, O=KBTU, L=Almaty, C=KZ
+Valid from: Tue Dec 01 17:36:16 GMT+05:00 2026 until: Sat Apr 18 17:36:16 GMT+05:00 2054
+	 SHA256: C8:E0:48:6D:75:00:17:99:C1:C6:C3:47:47:3B:FA:4F:9B:9A:9C:EF:6F:51:A8:E0:85:9A:30:F9:7B:F6:3E:A8

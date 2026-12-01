@@ -47,18 +47,18 @@ flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build
 ## Pre-release checklist
 
 - [x] applicationId is mine: kz.ramazan.reading_tracker (android/app/build.gradle.kts)
-- [ ] version bumped, versionCode from pubspec: 1.0.1+2 (pubspec.yaml)
-- [ ] release signed with my own upload key (docs/keytool.txt)
-- [ ] key and key.properties are gitignored and never in history (.gitignore, git log check)
+- [x] version bumped, versionCode from pubspec: 1.0.1+2 (pubspec.yaml)
+- [x] release signed with my own upload key (docs/keytool.txt)
+- [x] key and key.properties are gitignored and never in history (.gitignore, git log check)
 - [ ] key backed up outside this laptop
 - [x] INTERNET in the main manifest (AndroidManifest.xml)
 - [x] only the permissions I use + iOS usage strings (CAMERA, Info.plist)
 - [x] app name "Reading" (AndroidManifest.xml, Info.plist)
 - [x] my own icon, adaptive on Android (flutter_launcher_icons)
 - [x] my own splash, Android 12 included (flutter_native_splash)
-- [ ] built with env/prod.json, About shows prod (docs/about_release.png)
-- [ ] obfuscated, symbols archived per version (releases/1.0.1+2/)
-- [ ] installed from the file on a real phone over mobile data
+- [x] built with env/prod.json, About shows prod (docs/about_release.png)
+- [x] obfuscated, symbols archived per version (releases/1.0.0+1/, releases/1.0.1+2/, outside git)
+- [ ] installed from the file on a real phone over mobile data (tested on the Android emulator so far)
 - [x] flutter analyze 0, dart format clean, flutter test green, layer grep empty
 
 ## Quality
