@@ -1,7 +1,7 @@
 name: reading_tracker
-description: "A new Flutter project."
+description: "Reading tracker: books from Open Library and my shelf on MockAPI."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.13.2
@@ -28,3 +28,18 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/branding/icon.png"
+  remove_alpha_ios: true
+  adaptive_icon_background: "#00796B"
+  adaptive_icon_foreground: "assets/branding/icon_foreground.png"
+
+flutter_native_splash:
+  color: "#00796B"
+  image: "assets/branding/splash.png"
+  android_12:
+    color: "#00796B"
+    image: "assets/branding/splash_android12.png"
