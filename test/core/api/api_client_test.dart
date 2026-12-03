@@ -35,6 +35,17 @@ void main() {
     expect(api.get(url), throwsA(isA<NoConnectionException>()));
   });
 
+  test('401 calls onUnauthorized and throws UnauthorizedException', () async {
+    var called = false;
+    final api = ApiClient(
+      client: MockClient((_) async => http.Response('', 401)),
+      host: 'example.com',
+      onUnauthorized: () => called = true,
+    );
+    await expectLater(api.get(url), throwsA(isA<UnauthorizedException>()));
+    expect(called, isTrue);
+  });
+
   test('the token goes into the Authorization header', () async {
     String? header;
     final api = clientWith((request) async {
