@@ -7,6 +7,7 @@ import 'package:reading_tracker/core/routes.dart';
 import 'package:reading_tracker/core/storage/secure_store.dart';
 import 'package:reading_tracker/features/account/about_screen.dart';
 import 'package:reading_tracker/features/account/auth_model.dart';
+import 'package:reading_tracker/features/account/auth_repository.dart';
 import 'package:reading_tracker/features/account/login_screen.dart';
 import 'package:reading_tracker/features/account/settings_model.dart';
 import 'package:reading_tracker/features/account/settings_screen.dart';
@@ -35,13 +36,16 @@ Future<void> main() async {
 
   const store = SecureStore();
   final token = await store.readToken();
+  final auth = AuthModel(FakeAuthRepository(), store, signedIn: token != null);
 
   final BookRepository books = Env.useFakes
       ? FakeBookRepository()
       : HttpBookRepository(ApiClient(host: Env.booksHost), const BooksCache());
   final ShelfRepository shelf = Env.useFakes
       ? FakeShelfRepository()
-      : HttpShelfRepository(ApiClient(host: Env.host, store: store));
+      : HttpShelfRepository(
+          ApiClient(host: Env.host, store: store, onUnauthorized: auth.logout),
+        );
 
   runApp(
     MultiProvider(
@@ -54,13 +58,14 @@ Future<void> main() async {
             avatarPath: avatar,
           ),
         ),
-        ChangeNotifierProvider(
-          create: (_) => AuthModel(store, signedIn: token != null),
-        ),
+        ChangeNotifierProvider.value(value: auth),
         ChangeNotifierProvider(
           create: (_) => BooksModel(books)..search('tolkien'),
         ),
-        ChangeNotifierProvider(create: (_) => ShelfModel(shelf)..load()),
+        ChangeNotifierProvider(
+          create: (_) =>
+              token == null ? ShelfModel(shelf) : (ShelfModel(shelf)..load()),
+        ),
       ],
       child: const App(),
     ),
@@ -72,9 +77,10 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dark = context.watch<SettingsModel>().dark;
+    final dark = context.watch<SettingsModel?>()?.dark ?? false;
     final signedIn = context.watch<AuthModel>().signedIn;
     return MaterialApp(
+      key: ValueKey(signedIn),
       title: 'Reading',
       themeMode: dark ? ThemeMode.dark : ThemeMode.light,
       theme: ThemeData(

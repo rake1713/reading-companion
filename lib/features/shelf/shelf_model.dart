@@ -21,6 +21,12 @@ class ShelfModel extends ChangeNotifier {
     ];
   }
 
+  void clear() {
+    items = const [];
+    error = null;
+    notifyListeners();
+  }
+
   Future<void> load() async {
     loading = true;
     error = null;
