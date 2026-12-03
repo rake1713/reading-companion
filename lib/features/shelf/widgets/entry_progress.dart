@@ -26,7 +26,10 @@ class EntryProgress extends StatelessWidget {
             Text(view.progressText),
             Text('${e.pagesRead} / ${e.totalPages} pages'),
             const SizedBox(height: 8),
-            Text('${e.status.label} · ★ ${e.rating}'),
+            Text(switch (e.stars) {
+              final s? => '${e.status.label} · $s',
+              null => e.status.label,
+            }),
             Text(view.startedText),
             if (review != null) ...[
               const SizedBox(height: 12),
