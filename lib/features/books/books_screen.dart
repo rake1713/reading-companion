@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import 'package:reading_tracker/core/routes.dart';
 import 'package:reading_tracker/core/widgets/error_view.dart';
 import 'package:reading_tracker/core/widgets/loading_view.dart';
@@ -10,29 +9,47 @@ import 'package:reading_tracker/features/books/books_model.dart';
 import 'package:reading_tracker/features/books/widgets/book_list.dart';
 import 'package:reading_tracker/features/books/widgets/search_field.dart';
 
-class BooksScreen extends StatelessWidget {
+class BooksScreen extends StatefulWidget {
   const BooksScreen({super.key});
+
+  @override
+  State<BooksScreen> createState() => _BooksScreenState();
+}
+
+class _BooksScreenState extends State<BooksScreen> {
+  final _searchFocus = FocusNode();
+
+  @override
+  void dispose() {
+    _searchFocus.dispose();
+    super.dispose();
+  }
+
+  Widget _body(BooksModel m) {
+    if (m.isStart) {
+      return MessageView(
+        icon: Icons.search,
+        text: 'Type a title or an author to find a book.',
+        actionLabel: 'Start search',
+        onAction: _searchFocus.requestFocus,
+      );
+    }
+    if (m.loading && m.items.isEmpty) return const LoadingView();
+    if (m.error case final e?) return ErrorView(error: e, onRetry: m.reload);
+    if (m.items.isEmpty) {
+      return MessageView(
+        icon: Icons.search_off,
+        text: 'No books found for "${m.query}".',
+        actionLabel: 'Search again',
+        onAction: _searchFocus.requestFocus,
+      );
+    }
+    return RefreshIndicator(onRefresh: m.reload, child: BookList(m.items));
+  }
 
   @override
   Widget build(BuildContext context) {
     final m = context.watch<BooksModel>();
-
-    Widget body;
-    if (m.loading) {
-      body = const LoadingView();
-    } else if (m.error case final e?) {
-      body = ErrorView(error: e, onRetry: m.reload);
-    } else if (m.items.isEmpty) {
-      body = MessageView(
-        icon: Icons.search_off,
-        text: 'No books found for "${m.query}".',
-        actionLabel: 'Show Tolkien',
-        onAction: () => m.search('tolkien'),
-      );
-    } else {
-      body = RefreshIndicator(onRefresh: m.reload, child: BookList(m.items));
-    }
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Books'),
@@ -51,9 +68,18 @@ class BooksScreen extends StatelessWidget {
       ),
       body: Column(
         children: [
-          SearchField(initial: m.query, onSearch: m.search),
-          if (m.fromCache && !m.loading) OfflineBanner(onRetry: m.reload),
-          Expanded(child: body),
+          SearchField(
+            initial: m.query,
+            onSearch: m.search,
+            focusNode: _searchFocus,
+          ),
+          if (m.loading && m.items.isNotEmpty) const LinearProgressIndicator(),
+          if (m.fromCache && !m.loading)
+            OfflineBanner(
+              onRetry: m.reload,
+              text: 'Saved results for "${m.itemsQuery}"',
+            ),
+          Expanded(child: _body(m)),
         ],
       ),
     );
