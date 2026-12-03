@@ -11,6 +11,18 @@ void main() {
     expect(model.error, isNull);
   });
 
+  test('the old list stays while a new load is running', () async {
+    final model = ShelfModel(
+      FakeShelfRepository(delay: const Duration(milliseconds: 10)),
+    );
+    await model.load();
+    final next = model.load();
+    expect(model.loading, isTrue);
+    expect(model.items, hasLength(2));
+    await next;
+    expect(model.loading, isFalse);
+  });
+
   test('no connection sets the error', () async {
     final model = ShelfModel(FakeShelfRepository(fail: true));
     await model.load();

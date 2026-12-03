@@ -12,6 +12,7 @@ class ShelfModel extends ChangeNotifier {
   List<ShelfEntry> items = const [];
   ApiException? error;
   bool loading = false;
+  bool refreshing = false;
 
   List<ShelfEntry> itemsWith(ReadingStatus? status) {
     if (status == null) return items;
@@ -19,6 +20,12 @@ class ShelfModel extends ChangeNotifier {
       for (final e in items)
         if (e.status == status) e,
     ];
+  }
+
+  Future<void> refresh() async {
+    refreshing = true;
+    await load();
+    refreshing = false;
   }
 
   void clear() {
