@@ -36,4 +36,18 @@ void main() {
     expect(auth.signedIn, isFalse);
     expect(store.token, isNull);
   });
+
+  test('expire signs out and remembers why', () async {
+    final store = FakeSecureStore('tok');
+    final auth = AuthModel(
+      FakeAuthRepository(delay: Duration.zero),
+      store,
+      signedIn: true,
+    );
+    await auth.expire();
+    expect(auth.signedIn, isFalse);
+    expect(auth.expired, isTrue);
+    await auth.login('a@kbtu.kz', 'reading2026');
+    expect(auth.expired, isFalse);
+  });
 }
