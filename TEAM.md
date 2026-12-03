@@ -1,6 +1,6 @@
 # Team
 
-Individual Lab 2: I have no partner, so I own every area. The rules below are the same, only the reviewer is me.
+Individual project (Lab 2, then the final project that grows out of it): I have no partner, so I own every area. The rules below are the same, only the reviewer is me.
 
 ## Owners
 
