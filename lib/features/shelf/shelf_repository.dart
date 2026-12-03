@@ -1,5 +1,5 @@
 import 'package:reading_tracker/core/api/api_client.dart';
-import 'package:reading_tracker/core/api/api_exception.dart';
+import 'package:reading_tracker/core/api/json.dart';
 import 'package:reading_tracker/features/shelf/shelf_entry.dart';
 
 abstract interface class ShelfRepository {
@@ -19,14 +19,14 @@ class HttpShelfRepository implements ShelfRepository {
     try {
       return ShelfEntry.fromJson(data as Map<String, dynamic>);
     } catch (e) {
-      throw BadResponseException('$where: $e');
+      throw badResponse('$where: $e');
     }
   }
 
   @override
   Future<List<ShelfEntry>> getAll() async {
     final data = await _api.get(_api.uri('/shelf'));
-    if (data is! List) throw const BadResponseException('shelf: not a list');
+    if (data is! List) throw badResponse('shelf: not a list');
     return [for (final item in data) _parse(item, 'shelf')];
   }
 

@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 
 import 'package:reading_tracker/core/storage/secure_store.dart';
 import 'package:reading_tracker/core/api/api_exception.dart';
+import 'package:reading_tracker/core/api/json.dart';
 
 class ApiClient {
   ApiClient({
@@ -72,7 +73,7 @@ class ApiClient {
     }
     _check(r);
     if (expect != null && r.statusCode != expect) {
-      throw BadResponseException('expected $expect, got ${r.statusCode}');
+      throw badResponse('expected $expect, got ${r.statusCode}');
     }
     if (r.statusCode == 204) return null;
     return _decode(r);
@@ -102,7 +103,7 @@ class ApiClient {
     try {
       return jsonDecode(r.body);
     } on FormatException catch (e) {
-      throw BadResponseException(e.message);
+      throw badResponse(e.message);
     }
   }
 }
