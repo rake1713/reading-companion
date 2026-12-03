@@ -8,7 +8,6 @@ class ShelfEntry {
     required this.bookKey,
     required this.title,
     required this.author,
-    required this.status,
     required this.pagesRead,
     required this.totalPages,
     required this.startedAt,
@@ -20,7 +19,6 @@ class ShelfEntry {
   final String bookKey;
   final String title;
   final String author;
-  final ReadingStatus status;
   final int pagesRead;
   final int totalPages;
   final DateTime startedAt;
@@ -28,6 +26,14 @@ class ShelfEntry {
   final String? review;
 
   bool get isNew => id.isEmpty;
+
+  static ReadingStatus statusFor(int pagesRead, int totalPages) {
+    if (totalPages > 0 && pagesRead >= totalPages) return ReadingStatus.done;
+    if (pagesRead > 0) return ReadingStatus.reading;
+    return ReadingStatus.want;
+  }
+
+  ReadingStatus get status => statusFor(pagesRead, totalPages);
 
   double get progress =>
       totalPages == 0 ? 0 : (pagesRead / totalPages).clamp(0, 1).toDouble();
@@ -37,7 +43,6 @@ class ShelfEntry {
     bookKey: book.id,
     title: book.title,
     author: book.author,
-    status: ReadingStatus.want,
     pagesRead: 0,
     totalPages: book.pages ?? 0,
     startedAt: DateTime.now(),
@@ -49,7 +54,6 @@ class ShelfEntry {
     bookKey: read<String>(json, 'bookKey'),
     title: read<String>(json, 'title'),
     author: read<String>(json, 'author'),
-    status: ReadingStatus.values.byName(read<String>(json, 'status')),
     pagesRead: read<num>(json, 'pagesRead').toInt(),
     totalPages: read<num>(json, 'totalPages').toInt(),
     startedAt: DateTime.parse(read<String>(json, 'startedAt')),
@@ -72,7 +76,6 @@ class ShelfEntry {
 
   ShelfEntry copyWith({
     String? id,
-    ReadingStatus? status,
     int? pagesRead,
     int? totalPages,
     DateTime? startedAt,
@@ -83,7 +86,6 @@ class ShelfEntry {
     bookKey: bookKey,
     title: title,
     author: author,
-    status: status ?? this.status,
     pagesRead: pagesRead ?? this.pagesRead,
     totalPages: totalPages ?? this.totalPages,
     startedAt: startedAt ?? this.startedAt,

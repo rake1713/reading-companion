@@ -1,5 +1,4 @@
 import 'package:reading_tracker/core/api/api_exception.dart';
-import 'package:reading_tracker/features/shelf/reading_status.dart';
 import 'package:reading_tracker/features/shelf/shelf_entry.dart';
 import 'package:reading_tracker/features/shelf/shelf_repository.dart';
 
@@ -17,7 +16,6 @@ class FakeShelfRepository implements ShelfRepository {
       bookKey: 'OL893414W',
       title: 'Dune',
       author: 'Frank Herbert',
-      status: ReadingStatus.reading,
       pagesRead: 120,
       totalPages: 412,
       startedAt: DateTime(2026, 11, 20),
@@ -29,7 +27,6 @@ class FakeShelfRepository implements ShelfRepository {
       bookKey: 'OL27448W',
       title: 'The Lord of the Rings',
       author: 'J.R.R. Tolkien',
-      status: ReadingStatus.want,
       pagesRead: 0,
       totalPages: 1193,
       startedAt: DateTime(2026, 12, 1),
