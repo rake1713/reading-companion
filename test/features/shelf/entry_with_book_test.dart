@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reading_tracker/features/books/book_details.dart';
 import 'package:reading_tracker/features/books/book_link.dart';
-import 'package:reading_tracker/features/shelf/reading_status.dart';
 import 'package:reading_tracker/features/shelf/shelf_entry.dart';
 import 'package:reading_tracker/features/shelf/entry_with_book.dart';
 
@@ -11,7 +10,6 @@ void main() {
     bookKey: 'OL893414W',
     title: 'Dune',
     author: 'Frank Herbert',
-    status: ReadingStatus.reading,
     pagesRead: 103,
     totalPages: 412,
     startedAt: DateTime(2026, 11, 5),

@@ -46,4 +46,17 @@ void main() {
     expect(ShelfEntry.fromJson(json).progress, 0.25);
     expect(ShelfEntry.fromJson({...json, 'totalPages': 0}).progress, 0);
   });
+
+  test('status follows the pages', () {
+    expect(ShelfEntry.statusFor(0, 412), ReadingStatus.want);
+    expect(ShelfEntry.statusFor(1, 412), ReadingStatus.reading);
+    expect(ShelfEntry.statusFor(412, 412), ReadingStatus.done);
+    expect(ShelfEntry.statusFor(0, 0), ReadingStatus.want);
+  });
+
+  test('a status from the server is ignored, the pages decide', () {
+    final entry = ShelfEntry.fromJson({...json, 'status': 'done'});
+    expect(entry.status, ReadingStatus.reading);
+    expect(entry.toJson()['status'], 'reading');
+  });
 }

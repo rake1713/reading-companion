@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:reading_tracker/core/api/api_exception.dart';
 import 'package:reading_tracker/core/widgets/busy_button.dart';
-import 'package:reading_tracker/features/shelf/reading_status.dart';
 import 'package:reading_tracker/features/shelf/shelf_entry.dart';
 import 'package:reading_tracker/features/shelf/shelf_model.dart';
 import 'package:reading_tracker/features/shelf/widgets/date_field.dart';
 import 'package:reading_tracker/features/shelf/widgets/pages_fields.dart';
 import 'package:reading_tracker/features/shelf/widgets/rating_dropdown.dart';
-import 'package:reading_tracker/features/shelf/widgets/status_dropdown.dart';
+import 'package:reading_tracker/features/shelf/widgets/status_preview.dart';
 
 class EntryFormScreen extends StatefulWidget {
   const EntryFormScreen({super.key, required this.entry});
@@ -30,7 +29,6 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
   );
   late final _review = TextEditingController(text: widget.entry.review);
 
-  late ReadingStatus _status = widget.entry.status;
   late int _rating = widget.entry.rating;
   late DateTime _startedAt = widget.entry.startedAt;
 
@@ -52,7 +50,6 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
     if (form == null || !form.validate()) return;
     final review = _review.text.trim();
     final entry = widget.entry.copyWith(
-      status: _status,
       pagesRead: int.parse(_pagesRead.text.trim()),
       totalPages: int.parse(_totalPages.text.trim()),
       startedAt: _startedAt,
@@ -122,9 +119,9 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
                 ),
                 Text(widget.entry.author),
                 const SizedBox(height: 16),
-                StatusDropdown(value: _status, onChanged: (s) => _status = s),
-                const SizedBox(height: 12),
                 PagesFields(read: _pagesRead, total: _totalPages),
+                const SizedBox(height: 12),
+                StatusPreview(read: _pagesRead.text, total: _totalPages.text),
                 const SizedBox(height: 12),
                 DateField(
                   value: _startedAt,

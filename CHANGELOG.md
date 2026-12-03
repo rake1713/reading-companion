@@ -4,6 +4,7 @@
 
 ### Unreleased
 
+- The status follows the pages: 0 is Want to read, some is Reading, all is Done; the form shows it live instead of a dropdown.
 - Status chips with counts on the shelf itself; the dropdown in Settings is gone, the choice is still saved.
 
 ### 1.1.0 (2)
