@@ -25,7 +25,7 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
     text: '${widget.entry.pagesRead}',
   );
   late final _totalPages = TextEditingController(
-    text: '${widget.entry.totalPages}',
+    text: widget.entry.totalPages == 0 ? '' : '${widget.entry.totalPages}',
   );
   late final _review = TextEditingController(text: widget.entry.review);
 

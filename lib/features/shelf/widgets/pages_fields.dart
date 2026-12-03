@@ -26,7 +26,7 @@ class PagesFields extends StatelessWidget {
           keyboardType: TextInputType.number,
           textInputAction: TextInputAction.next,
           onTapOutside: (_) => FocusScope.of(context).unfocus(),
-          validator: validatePages,
+          validator: validateTotalPages,
         ),
       ],
     );
