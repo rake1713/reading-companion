@@ -1,19 +1,19 @@
 import 'package:flutter/foundation.dart';
-import 'package:reading_tracker/core/api/api_exception.dart';
 import 'package:reading_tracker/core/storage/secure_store.dart';
+import 'package:reading_tracker/features/account/auth_repository.dart';
 
 class AuthModel extends ChangeNotifier {
-  AuthModel(this._store, {this._signedIn = false});
+  AuthModel(this._repo, this._store, {this._signedIn = false});
 
+  final AuthRepository _repo;
   final SecureStore _store;
   bool _signedIn;
 
   bool get signedIn => _signedIn;
 
   Future<void> login(String email, String password) async {
-    await Future.delayed(const Duration(seconds: 1));
-    if (password != 'reading2026') throw const UnauthorizedException();
-    await _store.saveToken('tok_${email.hashCode}');
+    final token = await _repo.login(email, password);
+    await _store.saveToken(token);
     _signedIn = true;
     notifyListeners();
   }

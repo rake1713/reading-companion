@@ -1,0 +1,39 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:reading_tracker/core/api/api_exception.dart';
+import 'package:reading_tracker/features/account/auth_model.dart';
+import 'package:reading_tracker/features/account/auth_repository.dart';
+
+import '../../fakes/fake_secure_store.dart';
+
+void main() {
+  test('login saves the token and signs in', () async {
+    final store = FakeSecureStore();
+    final auth = AuthModel(FakeAuthRepository(delay: Duration.zero), store);
+    await auth.login('a@kbtu.kz', 'reading2026');
+    expect(auth.signedIn, isTrue);
+    expect(store.token, isNotNull);
+  });
+
+  test('a wrong password is Unauthorized and keeps the user out', () async {
+    final store = FakeSecureStore();
+    final auth = AuthModel(FakeAuthRepository(delay: Duration.zero), store);
+    await expectLater(
+      auth.login('a@kbtu.kz', 'wrong-pass'),
+      throwsA(isA<UnauthorizedException>()),
+    );
+    expect(auth.signedIn, isFalse);
+    expect(store.token, isNull);
+  });
+
+  test('logout deletes the token', () async {
+    final store = FakeSecureStore('tok');
+    final auth = AuthModel(
+      FakeAuthRepository(delay: Duration.zero),
+      store,
+      signedIn: true,
+    );
+    await auth.logout();
+    expect(auth.signedIn, isFalse);
+    expect(store.token, isNull);
+  });
+}

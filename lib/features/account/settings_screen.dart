@@ -9,11 +9,8 @@ import 'package:reading_tracker/features/shelf/reading_status.dart';
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
-  Future<void> _signOut(BuildContext context) async {
-    await context.read<AuthModel>().logout();
-    if (!context.mounted) return;
-    Navigator.of(context).popUntil((route) => route.isFirst);
-  }
+  Future<void> _signOut(BuildContext context) =>
+      context.read<AuthModel>().logout();
 
   @override
   Widget build(BuildContext context) {

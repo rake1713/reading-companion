@@ -10,12 +10,17 @@ import 'package:reading_tracker/core/storage/secure_store.dart';
 import 'package:reading_tracker/core/api/api_exception.dart';
 
 class ApiClient {
-  ApiClient({http.Client? client, required this.host, this._store})
-    : _client = client ?? http.Client();
+  ApiClient({
+    http.Client? client,
+    required this.host,
+    this._store,
+    this.onUnauthorized,
+  }) : _client = client ?? http.Client();
 
   final http.Client _client;
   final SecureStore? _store;
   final String host;
+  final VoidCallback? onUnauthorized;
 
   Uri uri(String path, [Map<String, String>? query]) =>
       Uri.https(host, path, query);
@@ -84,7 +89,10 @@ class ApiClient {
   }
 
   void _check(http.Response r) {
-    if (r.statusCode == 401) throw const UnauthorizedException();
+    if (r.statusCode == 401) {
+      onUnauthorized?.call();
+      throw const UnauthorizedException();
+    }
     if (r.statusCode == 404) throw const NotFoundException();
     if (r.statusCode >= 500) throw ServerException(r.statusCode);
     if (r.statusCode >= 400) throw ClientException(r.statusCode);

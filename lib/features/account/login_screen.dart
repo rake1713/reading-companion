@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:reading_tracker/core/api/api_exception.dart';
 import 'package:reading_tracker/core/widgets/busy_button.dart';
 import 'package:reading_tracker/features/account/auth_model.dart';
+import 'package:reading_tracker/features/shelf/shelf_model.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -46,8 +47,12 @@ class _LoginScreenState extends State<LoginScreen> {
       _busy = true;
       _serverError = null;
     });
+    final auth = context.read<AuthModel>();
+    final shelf = context.read<ShelfModel>();
     try {
-      await context.read<AuthModel>().login(_email.text.trim(), _password.text);
+      await auth.login(_email.text.trim(), _password.text);
+      shelf.clear();
+      await shelf.load();
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
