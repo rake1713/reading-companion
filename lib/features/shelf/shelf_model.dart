@@ -48,6 +48,13 @@ class ShelfModel extends ChangeNotifier {
     }
   }
 
+  ShelfEntry? byId(String id) {
+    for (final e in items) {
+      if (e.id == id) return e;
+    }
+    return null;
+  }
+
   ShelfEntry? findByBook(String bookKey) {
     for (final e in items) {
       if (e.bookKey == bookKey) return e;

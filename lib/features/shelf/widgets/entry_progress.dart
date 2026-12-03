@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+import 'package:reading_tracker/features/shelf/entry_with_book.dart';
+
+class EntryProgress extends StatelessWidget {
+  const EntryProgress({super.key, required this.view});
+
+  final EntryWithBook view;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = view.entry;
+    final text = Theme.of(context).textTheme;
+    final review = e.review;
+    return Card(
+      margin: const EdgeInsets.all(16),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(e.title, style: text.titleLarge),
+            Text(e.author),
+            const SizedBox(height: 16),
+            LinearProgressIndicator(value: e.progress),
+            const SizedBox(height: 8),
+            Text(view.progressText),
+            Text('${e.pagesRead} / ${e.totalPages} pages'),
+            const SizedBox(height: 8),
+            Text('${e.status.label} · ★ ${e.rating}'),
+            Text(view.startedText),
+            if (review != null) ...[
+              const SizedBox(height: 12),
+              Text('"$review"', style: text.bodyLarge),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
