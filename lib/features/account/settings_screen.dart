@@ -29,6 +29,7 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           DropdownButtonFormField<ReadingStatus?>(
+            isExpanded: true,
             initialValue: settings.status,
             decoration: const InputDecoration(labelText: 'Shelf shows'),
             items: [

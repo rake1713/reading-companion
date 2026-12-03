@@ -44,7 +44,7 @@ class HttpBookRepository implements BookRepository {
         total: read<num>(json, 'numFound').toInt(),
       );
     } catch (e) {
-      throw BadResponseException('books: $e');
+      throw badResponse('books: $e');
     }
   }
 
@@ -83,7 +83,7 @@ class HttpBookRepository implements BookRepository {
     try {
       return BookDetails.fromJson(data as Map<String, dynamic>);
     } catch (e) {
-      throw BadResponseException('works/$id: $e');
+      throw badResponse('works/$id: $e');
     }
   }
 }

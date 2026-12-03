@@ -14,6 +14,7 @@ class StatusDropdown extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownButtonFormField<ReadingStatus>(
+      isExpanded: true,
       initialValue: value,
       decoration: const InputDecoration(labelText: 'Status'),
       items: [

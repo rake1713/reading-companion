@@ -13,6 +13,7 @@ class RatingDropdown extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownButtonFormField<int>(
+      isExpanded: true,
       initialValue: value,
       decoration: const InputDecoration(labelText: 'Rating'),
       items: [

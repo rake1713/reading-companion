@@ -21,9 +21,11 @@ class ErrorView extends StatelessWidget {
         icon: Icons.lock,
         text: 'Please sign in again',
       ),
-      NotFoundException() => const MessageView(
+      NotFoundException() => MessageView(
         icon: Icons.search_off,
-        text: 'Not found',
+        text: 'This is gone. It was deleted or moved.',
+        actionLabel: 'Go back',
+        onAction: () => Navigator.of(context).maybePop(),
       ),
       ClientException(:final status) => MessageView(
         icon: Icons.block,
