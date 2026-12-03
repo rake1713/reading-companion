@@ -7,6 +7,7 @@ import 'package:reading_tracker/core/widgets/message_view.dart';
 import 'package:reading_tracker/core/widgets/offline_banner.dart';
 import 'package:reading_tracker/features/books/books_model.dart';
 import 'package:reading_tracker/features/books/widgets/book_list.dart';
+import 'package:reading_tracker/features/books/widgets/list_footer.dart';
 import 'package:reading_tracker/features/books/widgets/search_field.dart';
 
 class BooksScreen extends StatefulWidget {
@@ -44,7 +45,14 @@ class _BooksScreenState extends State<BooksScreen> {
         onAction: _searchFocus.requestFocus,
       );
     }
-    return RefreshIndicator(onRefresh: m.reload, child: BookList(m.items));
+    return RefreshIndicator(
+      onRefresh: m.reload,
+      child: BookList(
+        m.items,
+        onEndReached: m.loadMore,
+        footer: m.fromCache ? null : ListFooter(model: m),
+      ),
+    );
   }
 
   @override
