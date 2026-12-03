@@ -19,6 +19,7 @@ import 'package:reading_tracker/features/books/books_cache.dart';
 import 'package:reading_tracker/features/books/books_model.dart';
 import 'package:reading_tracker/features/books/books_screen.dart';
 import 'package:reading_tracker/features/books/fake_book_repository.dart';
+import 'package:reading_tracker/features/shelf/entry_details_screen.dart';
 import 'package:reading_tracker/features/shelf/entry_form_screen.dart';
 import 'package:reading_tracker/features/shelf/fake_shelf_repository.dart';
 import 'package:reading_tracker/features/shelf/reading_status.dart';
@@ -114,6 +115,9 @@ class App extends StatelessWidget {
         ),
         Routes.shelf: (_) => const ShelfScreen(),
         Routes.entry: (context) => EntryFormScreen(
+          entry: ModalRoute.of(context)?.settings.arguments as ShelfEntry,
+        ),
+        Routes.entryDetails: (context) => EntryDetailsScreen(
           entry: ModalRoute.of(context)?.settings.arguments as ShelfEntry,
         ),
         Routes.settings: (_) => const SettingsScreen(),

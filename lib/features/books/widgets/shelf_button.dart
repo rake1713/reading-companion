@@ -33,7 +33,8 @@ class ShelfButton extends StatelessWidget {
     }
     return FloatingActionButton.extended(
       onPressed: () =>
-          Navigator.of(context).pushNamed(Routes.entry, arguments: onShelf),
+          Navigator.of(context)
+              .pushNamed(Routes.entryDetails, arguments: onShelf),
       icon: const Icon(Icons.bookmark_added),
       label: const Text('On my shelf'),
     );
