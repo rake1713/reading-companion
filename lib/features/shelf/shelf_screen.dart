@@ -20,7 +20,7 @@ class ShelfScreen extends StatelessWidget {
     final shown = m.itemsWith(status);
 
     Widget body;
-    if (m.loading) {
+    if (m.loading && m.items.isEmpty) {
       body = const LoadingView();
     } else if (m.error case final e?) {
       body = ErrorView(error: e, onRetry: m.load);
@@ -34,13 +34,15 @@ class ShelfScreen extends StatelessWidget {
         onAction: () => Navigator.of(context).pop(),
       );
     } else {
-      body = RefreshIndicator(onRefresh: m.load, child: ShelfList(shown));
+      body = RefreshIndicator(onRefresh: m.refresh, child: ShelfList(shown));
     }
 
     return Scaffold(
       appBar: AppBar(title: const ShelfCount()),
       body: Column(
         children: [
+          if (m.loading && m.items.isNotEmpty && !m.refreshing)
+            const LinearProgressIndicator(),
           if (status != null)
             StatusFilterRow(
               status: status,

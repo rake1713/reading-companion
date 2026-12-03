@@ -12,6 +12,7 @@ class ShelfModel extends ChangeNotifier {
   List<ShelfEntry> items = const [];
   ApiException? error;
   bool loading = false;
+  bool refreshing = false;
 
   List<ShelfEntry> itemsWith(ReadingStatus? status) {
     if (status == null) return items;
@@ -19,6 +20,12 @@ class ShelfModel extends ChangeNotifier {
       for (final e in items)
         if (e.status == status) e,
     ];
+  }
+
+  Future<void> refresh() async {
+    refreshing = true;
+    await load();
+    refreshing = false;
   }
 
   void clear() {
@@ -41,7 +48,16 @@ class ShelfModel extends ChangeNotifier {
     }
   }
 
+  ShelfEntry? findByBook(String bookKey) {
+    for (final e in items) {
+      if (e.bookKey == bookKey) return e;
+    }
+    return null;
+  }
+
   Future<ShelfEntry> add(ShelfEntry entry) async {
+    final existing = findByBook(entry.bookKey);
+    if (existing != null) return existing;
     final created = await _repo.create(entry);
     items = [...items, created];
     notifyListeners();
