@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reading_tracker/core/api/api_exception.dart';
+import 'package:reading_tracker/features/books/book.dart';
 import 'package:reading_tracker/features/books/books_model.dart';
 import 'package:reading_tracker/features/books/fake_book_repository.dart';
 
@@ -17,6 +18,18 @@ void main() {
     final model = BooksModel(repo);
     expect(model.isStart, isTrue);
     expect(repo.calls, 0);
+  });
+
+  test('restored books are marked until the next search', () async {
+    final model = BooksModel(
+      FakeBookRepository(),
+      query: 'dune',
+      items: const [Book(key: '/works/X', title: 'Saved', authors: [])],
+    );
+    expect(model.restored, isTrue);
+    await model.reload();
+    expect(model.restored, isFalse);
+    expect(model.items.single.title, 'Dune');
   });
 
   test('reload with an empty query sends no request', () async {

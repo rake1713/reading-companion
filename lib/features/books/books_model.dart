@@ -6,7 +6,8 @@ import 'package:reading_tracker/features/books/book_repository.dart';
 
 class BooksModel extends ChangeNotifier {
   BooksModel(this._repo, {this.query = '', this.items = const []})
-    : itemsQuery = query;
+    : itemsQuery = query,
+      restored = items.isNotEmpty;
 
   final BookRepository _repo;
 
@@ -22,10 +23,13 @@ class BooksModel extends ChangeNotifier {
 
   bool get hasMore => !fromCache && items.length < total;
 
+  bool restored;
+
   bool get isStart => query.isEmpty && items.isEmpty;
 
   Future<void> search(String q) async {
     query = q;
+    restored = false;
     loading = true;
     loadingMore = false;
     error = null;

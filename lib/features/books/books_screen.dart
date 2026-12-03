@@ -82,6 +82,22 @@ class _BooksScreenState extends State<BooksScreen> {
             focusNode: _searchFocus,
           ),
           if (m.loading && m.items.isNotEmpty) const LinearProgressIndicator(),
+          if (m.restored)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: Row(
+                children: [
+                  const Icon(Icons.history, size: 18),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'Saved results · pull down to refresh',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           if (m.fromCache && !m.loading)
             OfflineBanner(
               onRetry: m.reload,

@@ -5,6 +5,7 @@
 ### 1.1.0 (2)
 
 - Undo after removing a book from the shelf: the book goes back to the server.
+- After a restart the restored search says "Saved results · pull down to refresh".
 
 ### 1.0.0 (1)
 
