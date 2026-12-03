@@ -1,9 +1,21 @@
 # Changelog
 
-## 1.0.1 (2)
+## Reading companion (final project)
+
+### 1.0.0 (1)
+
+- New app id `kz.ramazan.reading_companion`, grown out of the Lab 2 reading tracker.
+- Welcome screen on the first launch; sign-in gate; a 401 signs the user out.
+- Books: empty start with a hint, the last search restored after a restart, an endless list with Open Library paging.
+- Shelf: stays on screen while it reloads, a book cannot be added twice, a new entry screen joined with the catalogue book, two columns at 600 px.
+- Every error has its own message; works with the largest system font.
+
+## Lab 2 reading tracker
+
+### 1.0.1 (2)
 
 - The shelf says which status is empty when the filter hides every book, instead of "Your shelf is empty".
 
-## 1.0.0 (1)
+### 1.0.0 (1)
 
 - First release: Open Library search and book details, my shelf on MockAPI (add, edit, delete), sign-in, settings, profile photo, About.

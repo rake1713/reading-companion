@@ -20,6 +20,7 @@ Individual project (Lab 2, then the final project that grows out of it): I have 
 - Collection: MockAPI, resource `shelf`, `https://6b0eb0189c7de9cee406ae7a.mockapi.io/shelf`.
   GET list, GET by id, POST (201), PUT (200), DELETE (200).
 - Postman screenshots of both are in docs/.
+- Sign-in is a fake server behind `AuthRepository` (password `reading2026`); the token goes to secure storage.
 
 ## Workflow
 
@@ -36,10 +37,4 @@ $ git shortlog -sn
 
 ## Decisions
 
-- Open Library for the catalogue: no API key, nested links. — Ramazan
-- MockAPI for the shelf: same URL from the emulator and the phone. — Ramazan
-- The token is sent only to MockAPI, never to Open Library. — Ramazan
-- Every JSON field is read with `read<T>()`, so errors name the field. — Ramazan
-- The list shows what the server returned, not a local guess. — Ramazan
-- Search on Done, not on every key. — Ramazan
-- The status filter is a setting in shared_preferences. — Ramazan
+See [docs/decisions.md](docs/decisions.md).
