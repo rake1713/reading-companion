@@ -4,7 +4,6 @@ import 'package:reading_tracker/core/routes.dart';
 import 'package:reading_tracker/features/account/auth_model.dart';
 import 'package:reading_tracker/features/account/avatar_section.dart';
 import 'package:reading_tracker/features/account/settings_model.dart';
-import 'package:reading_tracker/features/shelf/reading_status.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -28,18 +27,6 @@ class SettingsScreen extends StatelessWidget {
             onChanged: settings.setDark,
           ),
           const SizedBox(height: 12),
-          DropdownButtonFormField<ReadingStatus?>(
-            isExpanded: true,
-            initialValue: settings.status,
-            decoration: const InputDecoration(labelText: 'Shelf shows'),
-            items: [
-              const DropdownMenuItem(value: null, child: Text('All books')),
-              for (final s in ReadingStatus.values)
-                DropdownMenuItem(value: s, child: Text(s.label)),
-            ],
-            onChanged: settings.setStatus,
-          ),
-          const SizedBox(height: 24),
           ListTile(
             leading: const Icon(Icons.info_outline),
             title: const Text('About'),

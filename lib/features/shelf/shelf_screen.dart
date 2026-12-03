@@ -7,7 +7,7 @@ import 'package:reading_tracker/features/account/settings_model.dart';
 import 'package:reading_tracker/features/shelf/shelf_model.dart';
 import 'package:reading_tracker/features/shelf/widgets/shelf_count.dart';
 import 'package:reading_tracker/features/shelf/widgets/shelf_list.dart';
-import 'package:reading_tracker/features/shelf/widgets/status_filter_row.dart';
+import 'package:reading_tracker/features/shelf/widgets/status_chips.dart';
 
 class ShelfScreen extends StatelessWidget {
   const ShelfScreen({super.key});
@@ -30,8 +30,10 @@ class ShelfScreen extends StatelessWidget {
         text: status == null
             ? 'Your shelf is empty.\nFind a book and add it here.'
             : 'No books with status "${status.label}".',
-        actionLabel: 'Find a book',
-        onAction: () => Navigator.of(context).pop(),
+        actionLabel: status == null ? 'Find a book' : 'Show all',
+        onAction: status == null
+            ? () => Navigator.of(context).pop()
+            : () => settings?.setStatus(null),
       );
     } else {
       body = RefreshIndicator(onRefresh: m.refresh, child: ShelfList(shown));
@@ -43,10 +45,11 @@ class ShelfScreen extends StatelessWidget {
         children: [
           if (m.loading && m.items.isNotEmpty && !m.refreshing)
             const LinearProgressIndicator(),
-          if (status != null)
-            StatusFilterRow(
-              status: status,
-              onClear: () => settings?.setStatus(null),
+          if (m.items.isNotEmpty)
+            StatusChips(
+              selected: status,
+              countOf: m.countWith,
+              onSelected: (s) => settings?.setStatus(s),
             ),
           Expanded(child: body),
         ],
