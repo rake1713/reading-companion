@@ -1,4 +1,4 @@
-package kz.ramazan.reading_tracker
+package kz.ramazan.reading_companion
 
 import io.flutter.embedding.android.FlutterActivity
 
