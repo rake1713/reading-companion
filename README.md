@@ -27,7 +27,7 @@ flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build
 - `core/api/` — ApiClient: Uri.https, 10 s timeout, sealed ApiException, 401 signs out
 - repositories behind interfaces; fakes for tests and demo mode
 - storage: shared_preferences (settings), secure storage (token), file cache (last search)
-- `flutter test`: 51 tests — models, error mapping, paging, the join, the auth gate, one widget test per feature
+- `flutter test`: 52 tests — models, error mapping, paging, the join, the auth gate, one widget test per feature
 
 ## Team
 | Area | Owner | Reviewer |
@@ -61,10 +61,10 @@ $ flutter analyze
 No issues found!
 
 $ dart format .
-Formatted 77 files (0 changed).
+Formatted 77 files (0 changed)
 
 $ flutter test
-+51: All tests passed!
++52: All tests passed!
 
 $ sh tool/check_layers.sh
 (nothing)

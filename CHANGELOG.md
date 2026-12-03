@@ -2,6 +2,10 @@
 
 ## Reading companion (final project)
 
+### 1.1.0 (2)
+
+- Undo after removing a book from the shelf: the book goes back to the server.
+
 ### 1.0.0 (1)
 
 - New app id `kz.ramazan.reading_companion`, grown out of the Lab 2 reading tracker.

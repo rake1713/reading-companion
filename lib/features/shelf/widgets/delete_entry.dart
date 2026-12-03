@@ -6,6 +6,7 @@ import 'package:reading_tracker/features/shelf/shelf_model.dart';
 
 Future<bool> deleteEntry(BuildContext context, ShelfEntry e) async {
   final shelf = context.read<ShelfModel>();
+  final messenger = ScaffoldMessenger.of(context);
   final yes = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
@@ -26,11 +27,30 @@ Future<bool> deleteEntry(BuildContext context, ShelfEntry e) async {
   if (yes != true) return false;
   try {
     await shelf.remove(e.id);
-    return true;
   } on ApiException {
-    if (!context.mounted) return false;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Could not delete')));
+    messenger.showSnackBar(const SnackBar(content: Text('Could not delete')));
     return false;
+  }
+  messenger.showSnackBar(
+    SnackBar(
+      content: Text('"${e.title}" removed'),
+      action: SnackBarAction(
+        label: 'Undo',
+        onPressed: () => _undo(messenger, shelf, e),
+      ),
+    ),
+  );
+  return true;
+}
+
+Future<void> _undo(
+  ScaffoldMessengerState messenger,
+  ShelfModel shelf,
+  ShelfEntry e,
+) async {
+  try {
+    await shelf.add(e.copyWith(id: ''));
+  } on ApiException {
+    messenger.showSnackBar(const SnackBar(content: Text('Could not undo')));
   }
 }
