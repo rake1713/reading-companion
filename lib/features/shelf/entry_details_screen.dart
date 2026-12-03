@@ -9,6 +9,7 @@ import 'package:reading_tracker/features/shelf/shelf_model.dart';
 import 'package:reading_tracker/features/shelf/widgets/delete_entry.dart';
 import 'package:reading_tracker/features/shelf/widgets/entry_book_info.dart';
 import 'package:reading_tracker/features/shelf/widgets/entry_progress.dart';
+import 'package:reading_tracker/features/shelf/widgets/quick_pages.dart';
 
 class EntryDetailsScreen extends StatefulWidget {
   const EntryDetailsScreen({super.key, required this.entry});
@@ -71,7 +72,12 @@ class _EntryDetailsScreenState extends State<EntryDetailsScreen> {
         future: _book,
         builder: (context, snapshot) {
           final view = EntryWithBook(entry, snapshot.data);
-          final progress = EntryProgress(view: view);
+          final progress = Column(
+            children: [
+              EntryProgress(view: view),
+              QuickPages(entry: entry),
+            ],
+          );
           final info = EntryBookInfo(
             view: view,
             loading: snapshot.connectionState == ConnectionState.waiting,

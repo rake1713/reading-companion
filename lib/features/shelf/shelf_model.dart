@@ -80,6 +80,16 @@ class ShelfModel extends ChangeNotifier {
     return updated;
   }
 
+  Future<ShelfEntry> addPages(ShelfEntry e, int pages) {
+    final read = e.pagesRead + pages;
+    return save(
+      e.copyWith(pagesRead: read > e.totalPages ? e.totalPages : read),
+    );
+  }
+
+  Future<ShelfEntry> finish(ShelfEntry e) =>
+      save(e.copyWith(pagesRead: e.totalPages));
+
   Future<void> remove(String id) async {
     await _repo.delete(id);
     items = [
