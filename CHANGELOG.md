@@ -4,6 +4,11 @@
 
 ### Unreleased
 
+- +10 / +25 pages and Finished on the shelf entry screen.
+- Books already on the shelf are marked in the search list.
+- The last five searches show as chips on the empty search screen.
+- Sign out asks first; an expired session says so on the sign-in screen; the password can be shown.
+- Total pages are required; new entries start as not rated.
 - The status follows the pages: 0 is Want to read, some is Reading, all is Done; the form shows it live instead of a dropdown.
 - Status chips with counts on the shelf itself; the dropdown in Settings is gone, the choice is still saved.
 
