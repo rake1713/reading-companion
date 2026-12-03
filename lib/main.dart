@@ -11,6 +11,7 @@ import 'package:reading_tracker/features/account/auth_repository.dart';
 import 'package:reading_tracker/features/account/login_screen.dart';
 import 'package:reading_tracker/features/account/settings_model.dart';
 import 'package:reading_tracker/features/account/settings_screen.dart';
+import 'package:reading_tracker/features/account/welcome_screen.dart';
 import 'package:reading_tracker/features/books/book.dart';
 import 'package:reading_tracker/features/books/book_detail_screen.dart';
 import 'package:reading_tracker/features/books/book_repository.dart';
@@ -31,6 +32,7 @@ Future<void> main() async {
 
   final prefs = SharedPreferencesAsync();
   final dark = await prefs.getBool('darkMode') ?? false;
+  final welcomeSeen = await prefs.getBool('welcomeSeen') ?? false;
   final status = await prefs.getString('statusFilter');
   final avatar = await prefs.getString('avatarPath');
 
@@ -47,6 +49,8 @@ Future<void> main() async {
           ApiClient(host: Env.host, store: store, onUnauthorized: auth.logout),
         );
 
+  final last = await books.lastSaved();
+
   runApp(
     MultiProvider(
       providers: [
@@ -54,13 +58,18 @@ Future<void> main() async {
           create: (_) => SettingsModel(
             prefs,
             dark: dark,
+            welcomeSeen: welcomeSeen,
             status: ReadingStatus.values.asNameMap()[status],
             avatarPath: avatar,
           ),
         ),
         ChangeNotifierProvider.value(value: auth),
         ChangeNotifierProvider(
-          create: (_) => BooksModel(books)..search('tolkien'),
+          create: (_) => BooksModel(
+            books,
+            query: last?.query ?? '',
+            items: last?.items ?? const [],
+          ),
         ),
         ChangeNotifierProvider(
           create: (_) =>
@@ -77,10 +86,12 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dark = context.watch<SettingsModel?>()?.dark ?? false;
+    final settings = context.watch<SettingsModel?>();
+    final dark = settings?.dark ?? false;
+    final welcomeSeen = settings?.welcomeSeen ?? true;
     final signedIn = context.watch<AuthModel>().signedIn;
     return MaterialApp(
-      key: ValueKey(signedIn),
+      key: ValueKey((signedIn, welcomeSeen)),
       title: 'Reading',
       themeMode: dark ? ThemeMode.dark : ThemeMode.light,
       theme: ThemeData(
@@ -92,7 +103,11 @@ class App extends StatelessWidget {
           brightness: Brightness.dark,
         ),
       ),
-      home: signedIn ? const BooksScreen() : const LoginScreen(),
+      home: !welcomeSeen
+          ? const WelcomeScreen()
+          : signedIn
+          ? const BooksScreen()
+          : const LoginScreen(),
       routes: {
         Routes.book: (context) => BookDetailScreen(
           book: ModalRoute.of(context)?.settings.arguments as Book,

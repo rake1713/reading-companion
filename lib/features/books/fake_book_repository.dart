@@ -6,10 +6,15 @@ import 'package:reading_tracker/features/books/book_repository.dart';
 import 'package:reading_tracker/features/books/books_result.dart';
 
 class FakeBookRepository implements BookRepository {
-  FakeBookRepository({this.fail = false, this.delay = Duration.zero});
+  FakeBookRepository({
+    this.fail = false,
+    this.delay = Duration.zero,
+    this.saved,
+  });
 
   final bool fail;
   final Duration delay;
+  final BooksResult? saved;
   int calls = 0;
 
   static const _books = [
@@ -47,6 +52,7 @@ class FakeBookRepository implements BookRepository {
     await _wait();
     final q = query.toLowerCase();
     return BooksResult(
+      query: query,
       items: [
         for (final b in _books)
           if (b.title.toLowerCase().contains(q) ||
@@ -56,6 +62,9 @@ class FakeBookRepository implements BookRepository {
       fromCache: false,
     );
   }
+
+  @override
+  Future<BooksResult?> lastSaved() async => saved;
 
   @override
   Future<BookDetails> getDetails(String id) async {

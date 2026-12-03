@@ -6,6 +6,7 @@ class SettingsModel extends ChangeNotifier {
   SettingsModel(
     this._prefs, {
     required this.dark,
+    this.welcomeSeen = true,
     this.status,
     this.avatarPath,
   });
@@ -13,8 +14,15 @@ class SettingsModel extends ChangeNotifier {
   final SharedPreferencesAsync _prefs;
 
   bool dark;
+  bool welcomeSeen;
   ReadingStatus? status;
   String? avatarPath;
+
+  Future<void> setWelcomeSeen() async {
+    welcomeSeen = true;
+    notifyListeners();
+    await _prefs.setBool('welcomeSeen', true);
+  }
 
   Future<void> setDark(bool v) async {
     dark = v;
