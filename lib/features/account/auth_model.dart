@@ -11,11 +11,19 @@ class AuthModel extends ChangeNotifier {
 
   bool get signedIn => _signedIn;
 
+  bool expired = false;
+
   Future<void> login(String email, String password) async {
     final token = await _repo.login(email, password);
     await _store.saveToken(token);
     _signedIn = true;
+    expired = false;
     notifyListeners();
+  }
+
+  Future<void> expire() async {
+    expired = true;
+    await logout();
   }
 
   Future<void> logout() async {

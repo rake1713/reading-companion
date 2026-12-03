@@ -8,8 +8,27 @@ import 'package:reading_tracker/features/account/settings_model.dart';
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
-  Future<void> _signOut(BuildContext context) =>
-      context.read<AuthModel>().logout();
+  Future<void> _signOut(BuildContext context) async {
+    final auth = context.read<AuthModel>();
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Sign out?'),
+        content: const Text('You will need to sign in again.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Sign out'),
+          ),
+        ],
+      ),
+    );
+    if (yes == true) await auth.logout();
+  }
 
   @override
   Widget build(BuildContext context) {

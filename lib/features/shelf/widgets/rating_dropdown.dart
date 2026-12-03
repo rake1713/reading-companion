@@ -17,6 +17,7 @@ class RatingDropdown extends StatelessWidget {
       initialValue: value,
       decoration: const InputDecoration(labelText: 'Rating'),
       items: [
+        const DropdownMenuItem(value: 0, child: Text('Not rated')),
         for (var r = 1; r <= 5; r++)
           DropdownMenuItem(value: r, child: Text('★ $r')),
       ],

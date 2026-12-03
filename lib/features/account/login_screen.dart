@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:reading_tracker/core/api/api_exception.dart';
 import 'package:reading_tracker/core/widgets/busy_button.dart';
 import 'package:reading_tracker/features/account/auth_model.dart';
+import 'package:reading_tracker/features/account/password_field.dart';
 import 'package:reading_tracker/features/shelf/shelf_model.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -68,6 +69,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final error = _serverError;
+    final expired = context.select<AuthModel, bool>((a) => a.expired);
     return Scaffold(
       appBar: AppBar(title: const Text('Sign in')),
       body: Center(
@@ -81,6 +83,13 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  if (expired)
+                    const Padding(
+                      padding: EdgeInsets.only(bottom: 16),
+                      child: Text(
+                        'Your session expired. Please sign in again.',
+                      ),
+                    ),
                   TextFormField(
                     controller: _email,
                     decoration: const InputDecoration(labelText: 'Email'),
@@ -90,14 +99,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     validator: _validateEmail,
                   ),
                   const SizedBox(height: 12),
-                  TextFormField(
+                  PasswordField(
                     controller: _password,
-                    decoration: const InputDecoration(labelText: 'Password'),
-                    obscureText: true,
-                    textInputAction: TextInputAction.done,
-                    onTapOutside: (_) => FocusScope.of(context).unfocus(),
-                    onFieldSubmitted: (_) => _login(),
                     validator: _validatePassword,
+                    onSubmitted: _login,
                   ),
                   if (error != null) ...[
                     const SizedBox(height: 12),

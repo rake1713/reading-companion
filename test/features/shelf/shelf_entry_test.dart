@@ -59,4 +59,10 @@ void main() {
     expect(entry.status, ReadingStatus.reading);
     expect(entry.toJson()['status'], 'reading');
   });
+
+  test('a new entry is not rated, stars show only with a rating', () {
+    final entry = ShelfEntry.fromJson({...json, 'rating': 0});
+    expect(entry.stars, isNull);
+    expect(entry.copyWith(rating: 4).stars, '★ 4');
+  });
 }

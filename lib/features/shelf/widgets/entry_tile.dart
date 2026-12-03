@@ -21,7 +21,10 @@ class EntryTile extends StatelessWidget {
           Text('${entry.pagesRead} / ${entry.totalPages} pages'),
         ],
       ),
-      trailing: Text('★ ${entry.rating}'),
+      trailing: switch (entry.stars) {
+        final s? => Text(s),
+        null => null,
+      },
       onTap: onTap,
     );
   }

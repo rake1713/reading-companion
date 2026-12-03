@@ -35,6 +35,8 @@ class ShelfEntry {
 
   ReadingStatus get status => statusFor(pagesRead, totalPages);
 
+  String? get stars => rating == 0 ? null : '★ $rating';
+
   double get progress =>
       totalPages == 0 ? 0 : (pagesRead / totalPages).clamp(0, 1).toDouble();
 
@@ -46,7 +48,7 @@ class ShelfEntry {
     pagesRead: 0,
     totalPages: book.pages ?? 0,
     startedAt: DateTime.now(),
-    rating: 3,
+    rating: 0,
   );
 
   factory ShelfEntry.fromJson(Map<String, dynamic> json) => ShelfEntry(

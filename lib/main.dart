@@ -47,7 +47,7 @@ Future<void> main() async {
   final ShelfRepository shelf = Env.useFakes
       ? FakeShelfRepository()
       : HttpShelfRepository(
-          ApiClient(host: Env.host, store: store, onUnauthorized: auth.logout),
+          ApiClient(host: Env.host, store: store, onUnauthorized: auth.expire),
         );
 
   final last = await books.lastSaved();
