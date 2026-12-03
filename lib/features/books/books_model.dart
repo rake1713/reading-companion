@@ -16,13 +16,20 @@ class BooksModel extends ChangeNotifier {
   ApiException? error;
   bool loading = false;
   bool fromCache = false;
+  int total = 0;
+  bool loadingMore = false;
+  ApiException? moreError;
+
+  bool get hasMore => !fromCache && items.length < total;
 
   bool get isStart => query.isEmpty && items.isEmpty;
 
   Future<void> search(String q) async {
     query = q;
     loading = true;
+    loadingMore = false;
     error = null;
+    moreError = null;
     notifyListeners();
     try {
       final result = await _repo.search(q);
@@ -30,11 +37,31 @@ class BooksModel extends ChangeNotifier {
       items = result.items;
       itemsQuery = result.query;
       fromCache = result.fromCache;
+      total = result.total;
     } on ApiException catch (e) {
       if (q != query) return;
       error = e;
     }
     loading = false;
+    notifyListeners();
+  }
+
+  Future<void> loadMore() async {
+    if (loading || loadingMore || !hasMore) return;
+    final q = query;
+    loadingMore = true;
+    moreError = null;
+    notifyListeners();
+    try {
+      final result = await _repo.search(q, offset: items.length);
+      if (q != query) return;
+      items = [...items, ...result.items];
+      total = result.total;
+    } on ApiException catch (e) {
+      if (q != query) return;
+      moreError = e;
+    }
+    loadingMore = false;
     notifyListeners();
   }
 

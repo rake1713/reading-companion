@@ -48,7 +48,7 @@ class FakeBookRepository implements BookRepository {
   }
 
   @override
-  Future<BooksResult> search(String query) async {
+  Future<BooksResult> search(String query, {int offset = 0}) async {
     await _wait();
     final q = query.toLowerCase();
     return BooksResult(
