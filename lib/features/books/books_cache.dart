@@ -2,8 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:path_provider/path_provider.dart';
-
 import 'package:reading_tracker/features/books/book.dart';
+
+typedef SavedSearch = ({String query, List<Book> items});
 
 class BooksCache {
   const BooksCache();
@@ -13,17 +14,38 @@ class BooksCache {
     return File('${dir.path}/books.json');
   }
 
-  Future<void> save(List<Book> list) async {
+  Future<void> save(String query, List<Book> list) async {
     final file = await _file();
-    await file.writeAsString(jsonEncode([for (final b in list) b.toJson()]));
+    await file.writeAsString(
+      jsonEncode({
+        'query': query,
+        'items': [for (final b in list) b.toJson()],
+      }),
+    );
   }
 
-  Future<List<Book>?> load() async {
+  Future<SavedSearch?> load() async {
     final file = await _file();
     if (!await file.exists()) return null;
-    final data = jsonDecode(await file.readAsString()) as List;
-    return [
-      for (final item in data) Book.fromJson(item as Map<String, dynamic>),
-    ];
+    return parse(await file.readAsString());
+  }
+
+  static SavedSearch? parse(String text) {
+    try {
+      final data = jsonDecode(text);
+      if (data is! Map<String, dynamic>) return null;
+      final query = data['query'];
+      final items = data['items'];
+      if (query is! String || items is! List) return null;
+      return (
+        query: query,
+        items: [
+          for (final item in items)
+            if (item is Map<String, dynamic>) Book.fromJson(item),
+        ],
+      );
+    } on FormatException {
+      return null;
+    }
   }
 }

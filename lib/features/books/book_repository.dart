@@ -8,6 +8,7 @@ import 'package:reading_tracker/features/books/books_result.dart';
 abstract interface class BookRepository {
   Future<BooksResult> search(String query);
   Future<BookDetails> getDetails(String id);
+  Future<BooksResult?> lastSaved();
 }
 
 class HttpBookRepository implements BookRepository {
@@ -37,13 +38,28 @@ class HttpBookRepository implements BookRepository {
   Future<BooksResult> search(String query) async {
     try {
       final fresh = await _fetch(query);
-      await _cache.save(fresh);
-      return BooksResult(items: fresh, fromCache: false);
+      await _cache.save(query, fresh);
+      return BooksResult(query: query, items: fresh, fromCache: false);
     } on NoConnectionException {
       final saved = await _cache.load();
       if (saved == null) rethrow;
-      return BooksResult(items: saved, fromCache: true);
+      return BooksResult(
+        query: saved.query,
+        items: saved.items,
+        fromCache: true,
+      );
     }
+  }
+
+  @override
+  Future<BooksResult?> lastSaved() async {
+    final saved = await _cache.load();
+    if (saved == null) return null;
+    return BooksResult(
+      query: saved.query,
+      items: saved.items,
+      fromCache: false,
+    );
   }
 
   @override
