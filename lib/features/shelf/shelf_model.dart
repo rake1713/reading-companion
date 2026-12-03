@@ -48,7 +48,16 @@ class ShelfModel extends ChangeNotifier {
     }
   }
 
+  ShelfEntry? findByBook(String bookKey) {
+    for (final e in items) {
+      if (e.bookKey == bookKey) return e;
+    }
+    return null;
+  }
+
   Future<ShelfEntry> add(ShelfEntry entry) async {
+    final existing = findByBook(entry.bookKey);
+    if (existing != null) return existing;
     final created = await _repo.create(entry);
     items = [...items, created];
     notifyListeners();
