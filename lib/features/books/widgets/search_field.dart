@@ -6,11 +6,13 @@ class SearchField extends StatefulWidget {
     required this.initial,
     required this.onSearch,
     this.focusNode,
+    this.onClear,
   });
 
   final String initial;
   final ValueChanged<String> onSearch;
   final FocusNode? focusNode;
+  final VoidCallback? onClear;
 
   @override
   State<SearchField> createState() => _SearchFieldState();
@@ -27,6 +29,7 @@ class _SearchFieldState extends State<SearchField> {
 
   void _clear() {
     _controller.clear();
+    widget.onClear?.call();
     widget.focusNode?.requestFocus();
   }
 

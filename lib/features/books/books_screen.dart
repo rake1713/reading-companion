@@ -8,6 +8,7 @@ import 'package:reading_tracker/core/widgets/offline_banner.dart';
 import 'package:reading_tracker/features/books/books_model.dart';
 import 'package:reading_tracker/features/books/widgets/book_list.dart';
 import 'package:reading_tracker/features/books/widgets/list_footer.dart';
+import 'package:reading_tracker/features/books/widgets/recent_searches.dart';
 import 'package:reading_tracker/features/books/widgets/search_field.dart';
 
 class BooksScreen extends StatefulWidget {
@@ -28,11 +29,18 @@ class _BooksScreenState extends State<BooksScreen> {
 
   Widget _body(BooksModel m) {
     if (m.isStart) {
-      return MessageView(
-        icon: Icons.search,
-        text: 'Type a title or an author to find a book.',
-        actionLabel: 'Start search',
-        onAction: _searchFocus.requestFocus,
+      return ListView(
+        children: [
+          if (m.recent.isNotEmpty)
+            RecentSearches(recent: m.recent, onTap: m.search),
+          const SizedBox(height: 48),
+          MessageView(
+            icon: Icons.search,
+            text: 'Type a title or an author to find a book.',
+            actionLabel: 'Start search',
+            onAction: _searchFocus.requestFocus,
+          ),
+        ],
       );
     }
     if (m.loading && m.items.isEmpty) return const LoadingView();
@@ -77,7 +85,9 @@ class _BooksScreenState extends State<BooksScreen> {
       body: Column(
         children: [
           SearchField(
+            key: ValueKey(m.query),
             initial: m.query,
+            onClear: m.clear,
             onSearch: m.search,
             focusNode: _searchFocus,
           ),
