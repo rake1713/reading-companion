@@ -2,6 +2,10 @@
 
 ## Reading companion (final project)
 
+### Unreleased
+
+- Status chips with counts on the shelf itself; the dropdown in Settings is gone, the choice is still saved.
+
 ### 1.1.0 (2)
 
 - Undo after removing a book from the shelf: the book goes back to the server.

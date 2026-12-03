@@ -48,6 +48,8 @@ class ShelfModel extends ChangeNotifier {
     }
   }
 
+  int countWith(ReadingStatus? status) => itemsWith(status).length;
+
   ShelfEntry? byId(String id) {
     for (final e in items) {
       if (e.id == id) return e;

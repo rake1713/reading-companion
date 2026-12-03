@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:reading_tracker/core/api/api_exception.dart';
 import 'package:reading_tracker/features/books/book.dart';
 import 'package:reading_tracker/features/shelf/fake_shelf_repository.dart';
+import 'package:reading_tracker/features/shelf/reading_status.dart';
 import 'package:reading_tracker/features/shelf/shelf_entry.dart';
 import 'package:reading_tracker/features/shelf/shelf_model.dart';
 
@@ -41,6 +42,14 @@ void main() {
     await model.load();
     expect(model.findByBook('OL893414W')?.title, 'Dune');
     expect(model.findByBook('OL0W'), isNull);
+  });
+
+  test('countWith counts entries per status', () async {
+    final model = ShelfModel(FakeShelfRepository());
+    await model.load();
+    expect(model.countWith(null), 2);
+    expect(model.countWith(ReadingStatus.reading), 1);
+    expect(model.countWith(ReadingStatus.done), 0);
   });
 
   test('no connection sets the error', () async {
