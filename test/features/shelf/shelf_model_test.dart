@@ -78,4 +78,25 @@ void main() {
     await model.remove('1');
     expect(model.items.map((e) => e.id), ['2']);
   });
+
+  test('addPages moves the progress and never passes the total', () async {
+    final model = ShelfModel(FakeShelfRepository());
+    await model.load();
+    final dune = model.items.first;
+    final more = await model.addPages(dune, 25);
+    expect(more.pagesRead, 145);
+    expect(model.byId(dune.id)?.pagesRead, 145);
+
+    final last = await model.addPages(more.copyWith(pagesRead: 405), 25);
+    expect(last.pagesRead, 412);
+    expect(last.status, ReadingStatus.done);
+  });
+
+  test('finish reads every page', () async {
+    final model = ShelfModel(FakeShelfRepository());
+    await model.load();
+    final done = await model.finish(model.items.first);
+    expect(done.pagesRead, done.totalPages);
+    expect(done.status, ReadingStatus.done);
+  });
 }
