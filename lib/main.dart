@@ -51,6 +51,7 @@ Future<void> main() async {
         );
 
   final last = await books.lastSaved();
+  final recent = await prefs.getStringList('recentSearches') ?? const [];
 
   runApp(
     MultiProvider(
@@ -70,6 +71,9 @@ Future<void> main() async {
             books,
             query: last?.query ?? '',
             items: last?.items ?? const [],
+            recent: recent,
+            onRecentChanged: (list) =>
+                prefs.setStringList('recentSearches', list),
           ),
         ),
         ChangeNotifierProvider(

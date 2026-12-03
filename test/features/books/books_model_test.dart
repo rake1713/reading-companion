@@ -44,4 +44,30 @@ void main() {
     expect(model.error, isA<NoConnectionException>());
     expect(model.loading, isFalse);
   });
+
+  test('recent searches: newest first, no repeats, at most five', () {
+    var list = <String>[];
+    for (final q in ['a', 'b', 'c', 'b', 'd', 'e', 'f']) {
+      list = BooksModel.withRecent(list, q);
+    }
+    expect(list, ['f', 'e', 'd', 'b', 'c']);
+  });
+
+  test('a successful search is remembered and saved', () async {
+    List<String>? saved;
+    final model = BooksModel(
+      FakeBookRepository(),
+      onRecentChanged: (list) => saved = list,
+    );
+    await model.search('dune');
+    expect(model.recent, ['dune']);
+    expect(saved, ['dune']);
+  });
+
+  test('clear goes back to the start screen', () async {
+    final model = BooksModel(FakeBookRepository());
+    await model.search('dune');
+    model.clear();
+    expect(model.isStart, isTrue);
+  });
 }

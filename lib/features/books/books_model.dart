@@ -5,11 +5,17 @@ import 'package:reading_tracker/features/books/book_details.dart';
 import 'package:reading_tracker/features/books/book_repository.dart';
 
 class BooksModel extends ChangeNotifier {
-  BooksModel(this._repo, {this.query = '', this.items = const []})
-    : itemsQuery = query,
-      restored = items.isNotEmpty;
+  BooksModel(
+    this._repo, {
+    this.query = '',
+    this.items = const [],
+    this.recent = const [],
+    this.onRecentChanged,
+  }) : itemsQuery = query,
+       restored = items.isNotEmpty;
 
   final BookRepository _repo;
+  final void Function(List<String> recent)? onRecentChanged;
 
   String query;
   List<Book> items;
@@ -24,6 +30,13 @@ class BooksModel extends ChangeNotifier {
   bool get hasMore => !fromCache && items.length < total;
 
   bool restored;
+  List<String> recent;
+
+  static List<String> withRecent(List<String> recent, String q) => [
+    q,
+    for (final r in recent)
+      if (r != q) r,
+  ].take(5).toList();
 
   bool get isStart => query.isEmpty && items.isEmpty;
 
@@ -41,6 +54,10 @@ class BooksModel extends ChangeNotifier {
       items = result.items;
       itemsQuery = result.query;
       fromCache = result.fromCache;
+      if (!result.fromCache) {
+        recent = withRecent(recent, q);
+        onRecentChanged?.call(recent);
+      }
       total = result.total;
     } on ApiException catch (e) {
       if (q != query) return;
@@ -66,6 +83,15 @@ class BooksModel extends ChangeNotifier {
       moreError = e;
     }
     loadingMore = false;
+    notifyListeners();
+  }
+
+  void clear() {
+    query = '';
+    items = const [];
+    error = null;
+    fromCache = false;
+    restored = false;
     notifyListeners();
   }
 
