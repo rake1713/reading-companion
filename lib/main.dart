@@ -47,6 +47,8 @@ Future<void> main() async {
           ApiClient(host: Env.host, store: store, onUnauthorized: auth.logout),
         );
 
+  final last = await books.lastSaved();
+
   runApp(
     MultiProvider(
       providers: [
@@ -60,7 +62,11 @@ Future<void> main() async {
         ),
         ChangeNotifierProvider.value(value: auth),
         ChangeNotifierProvider(
-          create: (_) => BooksModel(books)..search('tolkien'),
+          create: (_) => BooksModel(
+            books,
+            query: last?.query ?? '',
+            items: last?.items ?? const [],
+          ),
         ),
         ChangeNotifierProvider(
           create: (_) =>
