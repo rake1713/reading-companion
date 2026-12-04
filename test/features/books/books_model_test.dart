@@ -70,4 +70,19 @@ void main() {
     model.clear();
     expect(model.isStart, isTrue);
   });
+
+  test('a recent search can be removed, or all of them', () async {
+    List<String>? saved;
+    final model = BooksModel(
+      FakeBookRepository(),
+      recent: const ['dune', 'harry'],
+      onRecentChanged: (list) => saved = list,
+    );
+    model.removeRecent('dune');
+    expect(model.recent, ['harry']);
+    expect(saved, ['harry']);
+    model.clearRecent();
+    expect(model.recent, isEmpty);
+    expect(saved, isEmpty);
+  });
 }

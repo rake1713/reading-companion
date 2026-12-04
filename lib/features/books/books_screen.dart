@@ -32,7 +32,12 @@ class _BooksScreenState extends State<BooksScreen> {
       return ListView(
         children: [
           if (m.recent.isNotEmpty)
-            RecentSearches(recent: m.recent, onTap: m.search),
+            RecentSearches(
+              recent: m.recent,
+              onTap: m.search,
+              onRemove: m.removeRecent,
+              onClear: m.clearRecent,
+            ),
           const SizedBox(height: 48),
           MessageView(
             icon: Icons.search,
