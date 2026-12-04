@@ -47,4 +47,19 @@ void main() {
     await tester.pump();
     expect(repo.calls, 2);
   });
+
+  testWidgets('a query shorter than 3 letters is not sent', (tester) async {
+    final repo = FakeBookRepository();
+    await tester.pumpWidget(
+      ChangeNotifierProvider(
+        create: (_) => BooksModel(repo),
+        child: const MaterialApp(home: BooksScreen()),
+      ),
+    );
+    await tester.enterText(find.byType(TextField), 'go');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pump();
+    expect(find.text('Type at least 3 letters'), findsOneWidget);
+    expect(repo.calls, 0);
+  });
 }

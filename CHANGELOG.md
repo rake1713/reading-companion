@@ -4,6 +4,7 @@
 
 ### Unreleased
 
+- A search shorter than 3 letters is not sent (Open Library answers 422); the field says so.
 - +10 / +25 pages and Finished on the shelf entry screen.
 - Books already on the shelf are marked in the search list.
 - The last five searches show as chips on the empty search screen.

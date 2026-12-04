@@ -18,3 +18,4 @@ One line each: what I chose, what I did not choose, and why. Owner: Ramazan Tani
 14. A book can be on the shelf only once; the model returns the existing entry — two progress records for one book make no sense. — Ramazan
 15. The shelf entry screen joins the entry with its catalogue book in `EntryWithBook`, not in the widget — the join has a test. — Ramazan
 16. The status is computed from the pages (`ShelfEntry.statusFor`), not picked in a dropdown — the status and the pages can never disagree. — Ramazan
+17. A search needs at least 3 letters, checked in the field — Open Library answers 422 to shorter queries, and a red server error for a typo is worse than a hint. — Ramazan
