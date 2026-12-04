@@ -1,7 +1,7 @@
 name: reading_tracker
 description: "Reading companion: find books in Open Library and track your shelf on MockAPI."
 publish_to: 'none'
-version: 1.1.0+2
+version: 1.2.0+3
 
 environment:
   sdk: ^3.13.2
