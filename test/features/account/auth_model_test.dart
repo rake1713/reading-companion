@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reading_tracker/core/api/api_exception.dart';
 import 'package:reading_tracker/features/account/auth_model.dart';
-import 'package:reading_tracker/features/account/auth_repository.dart';
+import 'package:reading_tracker/features/account/fake_auth_repository.dart';
 
 import '../../fakes/fake_secure_store.dart';
 

@@ -6,7 +6,7 @@ import 'package:http/testing.dart';
 import 'package:reading_tracker/core/api/api_client.dart';
 import 'package:reading_tracker/features/books/book.dart';
 import 'package:reading_tracker/features/shelf/shelf_entry.dart';
-import 'package:reading_tracker/features/shelf/shelf_repository.dart';
+import 'package:reading_tracker/features/shelf/http_shelf_repository.dart';
 
 import '../../fakes/fake_secure_store.dart';
 

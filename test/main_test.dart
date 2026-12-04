@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:reading_tracker/features/account/auth_model.dart';
-import 'package:reading_tracker/features/account/auth_repository.dart';
+import 'package:reading_tracker/features/account/fake_auth_repository.dart';
 import 'package:reading_tracker/features/books/books_model.dart';
 import 'package:reading_tracker/features/books/fake_book_repository.dart';
 import 'package:reading_tracker/features/shelf/fake_shelf_repository.dart';

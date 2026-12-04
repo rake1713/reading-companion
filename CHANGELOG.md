@@ -4,6 +4,7 @@
 
 ### Unreleased
 
+- Fixed: a cleared review is now saved; the book screen waits for the shelf before offering Add; the email is stored in lower case; a late page or a late shelf load no longer overwrites newer data.
 - Every user has their own shelf: entries are saved with the user's email and loaded with ?owner=.
 - Covers on the shelf; a book icon while a cover loads.
 - Recent searches can be removed one by one or cleared.
