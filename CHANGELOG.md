@@ -2,6 +2,10 @@
 
 ## Reading companion (final project)
 
+### Unreleased
+
+- Sign-out (or a 401) forgets the search, recent searches, the saved file, the shelf and the profile photo, so the next user starts clean.
+
 ### 1.2.0 (3)
 
 - Fixed: a cleared review is now saved; the book screen waits for the shelf before offering Add; the email is stored in lower case; a late page or a late shelf load no longer overwrites newer data.
