@@ -86,6 +86,21 @@ class BooksModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void removeRecent(String q) {
+    recent = [
+      for (final r in recent)
+        if (r != q) r,
+    ];
+    onRecentChanged?.call(recent);
+    notifyListeners();
+  }
+
+  void clearRecent() {
+    recent = const [];
+    onRecentChanged?.call(recent);
+    notifyListeners();
+  }
+
   void clear() {
     query = '';
     items = const [];

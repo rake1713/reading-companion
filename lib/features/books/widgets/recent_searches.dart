@@ -1,10 +1,18 @@
 import 'package:flutter/material.dart';
 
 class RecentSearches extends StatelessWidget {
-  const RecentSearches({super.key, required this.recent, required this.onTap});
+  const RecentSearches({
+    super.key,
+    required this.recent,
+    required this.onTap,
+    required this.onRemove,
+    required this.onClear,
+  });
 
   final List<String> recent;
   final ValueChanged<String> onTap;
+  final ValueChanged<String> onRemove;
+  final VoidCallback onClear;
 
   @override
   Widget build(BuildContext context) {
@@ -13,20 +21,27 @@ class RecentSearches extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Recent searches',
-            style: Theme.of(context).textTheme.labelLarge,
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Recent searches',
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+              ),
+              TextButton(onPressed: onClear, child: const Text('Clear')),
+            ],
           ),
-          const SizedBox(height: 8),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               for (final q in recent)
-                ActionChip(
+                InputChip(
                   avatar: const Icon(Icons.history, size: 18),
                   label: Text(q),
                   onPressed: () => onTap(q),
+                  onDeleted: () => onRemove(q),
                 ),
             ],
           ),
