@@ -92,6 +92,7 @@ class ShelfEntry {
     DateTime? startedAt,
     int? rating,
     String? review,
+    bool clearReview = false,
   }) => ShelfEntry(
     id: id ?? this.id,
     bookKey: bookKey,
@@ -101,7 +102,7 @@ class ShelfEntry {
     totalPages: totalPages ?? this.totalPages,
     startedAt: startedAt ?? this.startedAt,
     rating: rating ?? this.rating,
-    review: review ?? this.review,
+    review: clearReview ? null : review ?? this.review,
     coverId: coverId,
   );
 }

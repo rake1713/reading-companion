@@ -25,9 +25,13 @@ class BooksCache {
   }
 
   Future<SavedSearch?> load() async {
-    final file = await _file();
-    if (!await file.exists()) return null;
-    return parse(await file.readAsString());
+    try {
+      final file = await _file();
+      if (!await file.exists()) return null;
+      return parse(await file.readAsString());
+    } on FileSystemException {
+      return null;
+    }
   }
 
   static SavedSearch? parse(String text) {

@@ -24,6 +24,20 @@ class ShelfButton extends StatelessWidget {
     final onShelf = context.select<ShelfModel?, ShelfEntry?>(
       (m) => m?.findByBook(book.id),
     );
+    final checking = context.select<ShelfModel?, bool>(
+      (m) => m != null && m.loading && m.items.isEmpty,
+    );
+    if (checking) {
+      return const FloatingActionButton.extended(
+        onPressed: null,
+        icon: SizedBox(
+          width: 20,
+          height: 20,
+          child: CircularProgressIndicator(strokeWidth: 2),
+        ),
+        label: Text('Checking shelf'),
+      );
+    }
     if (onShelf == null) {
       return FloatingActionButton.extended(
         onPressed: () => _add(context),

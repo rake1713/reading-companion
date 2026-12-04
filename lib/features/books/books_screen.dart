@@ -63,7 +63,7 @@ class _BooksScreenState extends State<BooksScreen> {
       child: BookList(
         m.items,
         onEndReached: m.loadMore,
-        footer: m.fromCache ? null : ListFooter(model: m),
+        footer: m.fromCache || m.restored ? null : ListFooter(model: m),
       ),
     );
   }

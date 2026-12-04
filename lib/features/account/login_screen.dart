@@ -42,6 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _login() async {
+    if (_busy) return;
     final form = _formKey.currentState;
     if (form == null || !form.validate()) return;
     setState(() {
@@ -51,7 +52,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final auth = context.read<AuthModel>();
     final shelf = context.read<ShelfModel>();
     try {
-      await auth.login(_email.text.trim(), _password.text);
+      await auth.login(_email.text.trim().toLowerCase(), _password.text);
       shelf.clear();
       await shelf.load();
     } on ApiException catch (e) {

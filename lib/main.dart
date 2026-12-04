@@ -7,7 +7,7 @@ import 'package:reading_tracker/core/routes.dart';
 import 'package:reading_tracker/core/storage/secure_store.dart';
 import 'package:reading_tracker/features/account/about_screen.dart';
 import 'package:reading_tracker/features/account/auth_model.dart';
-import 'package:reading_tracker/features/account/auth_repository.dart';
+import 'package:reading_tracker/features/account/fake_auth_repository.dart';
 import 'package:reading_tracker/features/account/login_screen.dart';
 import 'package:reading_tracker/features/account/settings_model.dart';
 import 'package:reading_tracker/features/account/settings_screen.dart';
@@ -15,6 +15,7 @@ import 'package:reading_tracker/features/account/welcome_screen.dart';
 import 'package:reading_tracker/features/books/book.dart';
 import 'package:reading_tracker/features/books/book_detail_screen.dart';
 import 'package:reading_tracker/features/books/book_repository.dart';
+import 'package:reading_tracker/features/books/http_book_repository.dart';
 import 'package:reading_tracker/features/books/books_cache.dart';
 import 'package:reading_tracker/features/books/books_model.dart';
 import 'package:reading_tracker/features/books/books_screen.dart';
@@ -26,6 +27,7 @@ import 'package:reading_tracker/features/shelf/reading_status.dart';
 import 'package:reading_tracker/features/shelf/shelf_entry.dart';
 import 'package:reading_tracker/features/shelf/shelf_model.dart';
 import 'package:reading_tracker/features/shelf/shelf_repository.dart';
+import 'package:reading_tracker/features/shelf/http_shelf_repository.dart';
 import 'package:reading_tracker/features/shelf/shelf_screen.dart';
 
 Future<void> main() async {
@@ -78,6 +80,7 @@ Future<void> main() async {
           ),
         ),
         ChangeNotifierProvider(
+          lazy: false,
           create: (_) =>
               token == null ? ShelfModel(shelf) : (ShelfModel(shelf)..load()),
         ),
