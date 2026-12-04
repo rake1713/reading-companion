@@ -19,3 +19,4 @@ One line each: what I chose, what I did not choose, and why. Owner: Ramazan Tani
 15. The shelf entry screen joins the entry with its catalogue book in `EntryWithBook`, not in the widget — the join has a test. — Ramazan
 16. The status is computed from the pages (`ShelfEntry.statusFor`), not picked in a dropdown — the status and the pages can never disagree. — Ramazan
 17. A search needs at least 3 letters, checked in the field — Open Library answers 422 to shorter queries, and a red server error for a typo is worse than a hint. — Ramazan
+18. Each shelf entry is saved with the user's email as `owner` and loaded with `?owner=`, not one shared shelf — MockAPI has no users, so the repository adds the owner; a 404 for an empty filter means an empty shelf. — Ramazan

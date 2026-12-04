@@ -31,7 +31,7 @@ A KBTU student who reads for classes and for fun finds a book in Open Library, p
 - Catalogue: Open Library, read-only. `GET /search.json?q=&limit=&offset=` (paging), `GET /works/{id}.json`.
   Book(key, title, authors, year?, coverId?, pages?); BookDetails(key, title, description?, subjects, links: [BookLink(title, url)]) — `links` is nested, `description` is a String or an object.
 - Collection: MockAPI resource `shelf`, `https://6b0eb0189c7de9cee406ae7a.mockapi.io/shelf`, full CRUD.
-  ShelfEntry(id, bookKey, title, author, status, pagesRead, totalPages, startedAt, rating, review?).
+  ShelfEntry(id, bookKey, title, author, status, pagesRead, totalPages, startedAt, rating, review?, coverId?); the server also keeps `owner` (the user's email), so every user has their own shelf.
 - Join: a shelf entry shows its catalogue book (`bookKey` → `/works/{id}.json`).
 
 ## Storage and device

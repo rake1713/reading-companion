@@ -16,6 +16,7 @@ class AuthModel extends ChangeNotifier {
   Future<void> login(String email, String password) async {
     final token = await _repo.login(email, password);
     await _store.saveToken(token);
+    await _store.saveEmail(email);
     _signedIn = true;
     expired = false;
     notifyListeners();

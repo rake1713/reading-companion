@@ -1,5 +1,7 @@
 import 'package:reading_tracker/core/api/api_client.dart';
+import 'package:reading_tracker/core/api/api_exception.dart';
 import 'package:reading_tracker/core/api/json.dart';
+import 'package:reading_tracker/core/storage/secure_store.dart';
 import 'package:reading_tracker/features/shelf/shelf_entry.dart';
 
 abstract interface class ShelfRepository {
@@ -11,9 +13,10 @@ abstract interface class ShelfRepository {
 }
 
 class HttpShelfRepository implements ShelfRepository {
-  HttpShelfRepository(this._api);
+  HttpShelfRepository(this._api, this._store);
 
   final ApiClient _api;
+  final SecureStore _store;
 
   ShelfEntry _parse(Object? data, String where) {
     try {
@@ -25,9 +28,20 @@ class HttpShelfRepository implements ShelfRepository {
 
   @override
   Future<List<ShelfEntry>> getAll() async {
-    final data = await _api.get(_api.uri('/shelf'));
+    final owner = await _store.readEmail();
+    if (owner == null) return const [];
+    final Object? data;
+    try {
+      data = await _api.get(_api.uri('/shelf', {'owner': owner}));
+    } on NotFoundException {
+      return const [];
+    }
     if (data is! List) throw badResponse('shelf: not a list');
-    return [for (final item in data) _parse(item, 'shelf')];
+    return [
+      for (final item in data)
+        if (item is Map<String, dynamic> && item['owner'] == owner)
+          _parse(item, 'shelf'),
+    ];
   }
 
   @override
@@ -38,7 +52,9 @@ class HttpShelfRepository implements ShelfRepository {
 
   @override
   Future<ShelfEntry> create(ShelfEntry entry) async {
-    final body = entry.toJson()..remove('id');
+    final body = entry.toJson()
+      ..remove('id')
+      ..['owner'] = await _store.readEmail();
     final data = await _api.post(_api.uri('/shelf'), body);
     return _parse(data, 'shelf (create)');
   }
