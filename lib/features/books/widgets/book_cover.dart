@@ -18,6 +18,8 @@ class BookCover extends StatelessWidget {
           : Image.network(
               src,
               fit: BoxFit.cover,
+              loadingBuilder: (_, image, progress) =>
+                  progress == null ? image : placeholder,
               errorBuilder: (_, _, _) => placeholder,
             ),
     );

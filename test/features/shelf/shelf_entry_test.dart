@@ -65,4 +65,11 @@ void main() {
     expect(entry.stars, isNull);
     expect(entry.copyWith(rating: 4).stars, '★ 4');
   });
+
+  test('coverId is optional and builds the cover url', () {
+    expect(ShelfEntry.fromJson(json).coverUrl, isNull);
+    final withCover = ShelfEntry.fromJson({...json, 'coverId': 11481354});
+    expect(withCover.coverUrl, contains('11481354-M.jpg'));
+    expect(ShelfEntry.fromJson(withCover.toJson()).coverId, 11481354);
+  });
 }
