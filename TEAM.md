@@ -31,8 +31,8 @@ Individual project (Lab 2, then the final project that grows out of it): I have 
 
 ```
 $ git shortlog -sn
-    65	Rake17
-    21	Ramazan Tanirbergen
+    87	Rake17
+    34	Ramazan Tanirbergen
 ```
 
 ## Decisions

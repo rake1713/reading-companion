@@ -2,8 +2,8 @@
 
 A KBTU student finds a book in Open Library, puts it on a personal shelf, and sees how far they got in every book.
 
-| ![books](docs/screen_books.png) | ![book](docs/screen_book.png) | ![shelf entry](docs/screen_shelf_entry.png) | ![offline](docs/screen_offline.png) |
-|---|---|---|---|
+| ![books](docs/screen_books.png) | ![book](docs/screen_book.png) | ![shelf entry](docs/screen_shelf_entry.png) | ![offline](docs/screen_offline.png) | ![shelf](docs/screen_shelf.png) |
+|---|---|---|---|---|
 
 Demo of the main flow (2 min): [docs/demo.mp4](docs/demo.mp4)
 
@@ -50,7 +50,7 @@ Eighteen one-line decisions with the rejected alternative: [docs/decisions.md](d
 - [x] my own icon, adaptive on Android (flutter_launcher_icons)
 - [x] my own splash, Android 12 included (flutter_native_splash)
 - [x] built with env/prod.json, About shows prod (docs/screenshot_about_release.png)
-- [x] obfuscated, symbols archived per version (releases/1.0.0+1 and releases/1.1.0+2, outside git)
+- [x] obfuscated, symbols archived per version (releases/1.0.0+1, 1.1.0+2 and 1.2.0+3, outside git)
 - [ ] installed from the file on a real phone over mobile data (tested on the Android emulator so far)
 - [x] flutter analyze 0, dart format clean, flutter test green, layer grep empty
 
@@ -61,7 +61,7 @@ $ flutter analyze
 No issues found!
 
 $ dart format .
-Formatted 77 files (0 changed)
+Formatted 86 files (0 changed)
 
 $ flutter test
 +77: All tests passed!
