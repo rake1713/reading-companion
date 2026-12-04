@@ -20,3 +20,4 @@ One line each: what I chose, what I did not choose, and why. Owner: Ramazan Tani
 16. The status is computed from the pages (`ShelfEntry.statusFor`), not picked in a dropdown — the status and the pages can never disagree. — Ramazan
 17. A search needs at least 3 letters, checked in the field — Open Library answers 422 to shorter queries, and a red server error for a typo is worse than a hint. — Ramazan
 18. Each shelf entry is saved with the user's email as `owner` and loaded with `?owner=`, not one shared shelf — MockAPI has no users, so the repository adds the owner; a 404 for an empty filter means an empty shelf. — Ramazan
+19. On sign-out or a 401, main.dart listens to AuthModel and makes the app forget the search, the history, the saved file, the shelf and the photo — not each screen on its own; the next user starts clean. — Ramazan

@@ -55,39 +55,46 @@ Future<void> main() async {
 
   final last = await books.lastSaved();
   final recent = await prefs.getStringList('recentSearches') ?? const [];
+  final booksModel = BooksModel(
+    books,
+    query: last?.query ?? '',
+    items: last?.items ?? const [],
+    recent: recent,
+    onRecentChanged: (list) => prefs.setStringList('recentSearches', list),
+  );
+  final shelfModel = startShelf(shelf, signedIn: token != null);
+  final settings = SettingsModel(
+    prefs,
+    dark: dark,
+    welcomeSeen: welcomeSeen,
+    status: ReadingStatus.values.asNameMap()[status],
+    avatarPath: avatar,
+  );
+
+  auth.addListener(() {
+    if (auth.signedIn) return;
+    booksModel.forget();
+    shelfModel.clear();
+    settings.clearAvatar();
+  });
 
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(
-          create: (_) => SettingsModel(
-            prefs,
-            dark: dark,
-            welcomeSeen: welcomeSeen,
-            status: ReadingStatus.values.asNameMap()[status],
-            avatarPath: avatar,
-          ),
-        ),
+        ChangeNotifierProvider.value(value: settings),
         ChangeNotifierProvider.value(value: auth),
-        ChangeNotifierProvider(
-          create: (_) => BooksModel(
-            books,
-            query: last?.query ?? '',
-            items: last?.items ?? const [],
-            recent: recent,
-            onRecentChanged: (list) =>
-                prefs.setStringList('recentSearches', list),
-          ),
-        ),
-        ChangeNotifierProvider(
-          lazy: false,
-          create: (_) =>
-              token == null ? ShelfModel(shelf) : (ShelfModel(shelf)..load()),
-        ),
+        ChangeNotifierProvider.value(value: booksModel),
+        ChangeNotifierProvider.value(value: shelfModel),
       ],
       child: const App(),
     ),
   );
+}
+
+ShelfModel startShelf(ShelfRepository repo, {required bool signedIn}) {
+  final model = ShelfModel(repo);
+  if (signedIn) model.load();
+  return model;
 }
 
 class App extends StatelessWidget {

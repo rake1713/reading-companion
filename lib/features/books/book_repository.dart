@@ -5,4 +5,5 @@ abstract interface class BookRepository {
   Future<BooksResult> search(String query, {int offset = 0});
   Future<BookDetails> getDetails(String id);
   Future<BooksResult?> lastSaved();
+  Future<void> forgetSaved();
 }

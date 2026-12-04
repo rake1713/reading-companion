@@ -22,6 +22,9 @@ class SlowRepository implements BookRepository {
 
   @override
   Future<BooksResult?> lastSaved() async => null;
+
+  @override
+  Future<void> forgetSaved() async {}
 }
 
 BooksResult page(int from) => BooksResult(

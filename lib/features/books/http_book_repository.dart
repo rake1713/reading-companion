@@ -62,6 +62,9 @@ class HttpBookRepository implements BookRepository {
   }
 
   @override
+  Future<void> forgetSaved() => _cache.delete();
+
+  @override
   Future<BooksResult?> lastSaved() async {
     final saved = await _cache.load();
     if (saved == null) return null;

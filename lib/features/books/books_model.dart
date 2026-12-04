@@ -105,6 +105,12 @@ class BooksModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> forget() async {
+    clear();
+    clearRecent();
+    await _repo.forgetSaved();
+  }
+
   void clear() {
     _search++;
     loading = false;

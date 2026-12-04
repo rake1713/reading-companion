@@ -85,4 +85,20 @@ void main() {
     expect(model.recent, isEmpty);
     expect(saved, isEmpty);
   });
+
+  test('forget wipes the search, the history and the saved file', () async {
+    List<String>? saved;
+    final repo = FakeBookRepository();
+    final model = BooksModel(
+      repo,
+      recent: const ['dune'],
+      onRecentChanged: (list) => saved = list,
+    );
+    await model.search('harry');
+    await model.forget();
+    expect(model.isStart, isTrue);
+    expect(model.recent, isEmpty);
+    expect(saved, isEmpty);
+    expect(repo.forgotten, 1);
+  });
 }

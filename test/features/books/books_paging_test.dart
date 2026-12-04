@@ -32,6 +32,9 @@ class PagedRepository implements BookRepository {
 
   @override
   Future<BooksResult?> lastSaved() async => null;
+
+  @override
+  Future<void> forgetSaved() async {}
 }
 
 void main() {

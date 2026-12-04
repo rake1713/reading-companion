@@ -40,6 +40,12 @@ class SettingsModel extends ChangeNotifier {
     }
   }
 
+  Future<void> clearAvatar() async {
+    avatarPath = null;
+    notifyListeners();
+    await _prefs.remove('avatarPath');
+  }
+
   Future<void> setAvatar(String path) async {
     avatarPath = path;
     notifyListeners();
