@@ -15,7 +15,7 @@ flutter run --dart-define-from-file=env/prod.json
 ```
 Sign-in: any email, password `reading2026`.
 
-Release APK (arm64): see **Releases** → v1.1.0 — install on any Android phone.
+Release APK (arm64): see **Releases** → v1.2.0 — install on any Android phone.
 
 Build the release:
 ```
@@ -40,7 +40,7 @@ Eighteen one-line decisions with the rejected alternative: [docs/decisions.md](d
 ## Pre-release checklist
 
 - [x] applicationId is mine: kz.ramazan.reading_companion (android/app/build.gradle.kts)
-- [x] version bumped to 1.1.0+2, versionCode from pubspec (pubspec.yaml)
+- [x] version bumped to 1.2.0+3, versionCode from pubspec (pubspec.yaml)
 - [x] release signed with my own upload key (docs/keytool.txt)
 - [x] key and key.properties are gitignored and never in history (.gitignore, git log check)
 - [ ] key backed up outside this laptop

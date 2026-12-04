@@ -2,7 +2,7 @@
 
 ## Reading companion (final project)
 
-### Unreleased
+### 1.2.0 (3)
 
 - Fixed: a cleared review is now saved; the book screen waits for the shelf before offering Add; the email is stored in lower case; a late page or a late shelf load no longer overwrites newer data.
 - Every user has their own shelf: entries are saved with the user's email and loaded with ?owner=.
