@@ -20,6 +20,7 @@ class SearchField extends StatefulWidget {
 
 class _SearchFieldState extends State<SearchField> {
   late final _controller = TextEditingController(text: widget.initial);
+  String? _error;
 
   @override
   void dispose() {
@@ -35,7 +36,12 @@ class _SearchFieldState extends State<SearchField> {
 
   void _submit(String text) {
     final q = text.trim();
-    if (q.isNotEmpty) widget.onSearch(q);
+    if (q.isEmpty) return;
+    if (q.length < 3) {
+      setState(() => _error = 'Type at least 3 letters');
+      return;
+    }
+    widget.onSearch(q);
   }
 
   @override
@@ -47,6 +53,7 @@ class _SearchFieldState extends State<SearchField> {
         focusNode: widget.focusNode,
         decoration: InputDecoration(
           labelText: 'Search by title or author',
+          errorText: _error,
           prefixIcon: const Icon(Icons.search),
           suffixIcon: IconButton(
             tooltip: 'Clear',
@@ -56,6 +63,9 @@ class _SearchFieldState extends State<SearchField> {
         ),
         textInputAction: TextInputAction.search,
         onSubmitted: _submit,
+        onChanged: (_) {
+          if (_error != null) setState(() => _error = null);
+        },
         onTapOutside: (_) => FocusScope.of(context).unfocus(),
       ),
     );
