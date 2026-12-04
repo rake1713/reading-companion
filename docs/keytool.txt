@@ -1,4 +1,4 @@
-$ apksigner verify --print-certs releases/1.1.0+2/app-arm64-v8a-release.apk
+$ apksigner verify --print-certs releases/1.2.0+3/app-arm64-v8a-release.apk
 Signer #1 certificate DN: CN=Ramazan Tanirbergen, OU=Students, O=KBTU, L=Almaty, C=KZ
 Signer #1 certificate SHA-256 digest: c8e0486d75001799c1c6c347473bfa4f9b9a9cef6f51a8e0859a30f97bf63ea8
 Signer #1 certificate SHA-1 digest: 3f862d960acbc2d0f113366fd9bd56516e3a40f9
