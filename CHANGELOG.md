@@ -4,6 +4,9 @@
 
 ### Unreleased
 
+- Every user has their own shelf: entries are saved with the user's email and loaded with ?owner=.
+- Covers on the shelf; a book icon while a cover loads.
+- Recent searches can be removed one by one or cleared.
 - A search shorter than 3 letters is not sent (Open Library answers 422); the field says so.
 - +10 / +25 pages and Finished on the shelf entry screen.
 - Books already on the shelf are marked in the search list.

@@ -50,4 +50,13 @@ void main() {
     await auth.login('a@kbtu.kz', 'reading2026');
     expect(auth.expired, isFalse);
   });
+
+  test('login remembers the email for the shelf owner', () async {
+    final store = FakeSecureStore();
+    final auth = AuthModel(FakeAuthRepository(delay: Duration.zero), store);
+    await auth.login('me@kbtu.kz', 'reading2026');
+    expect(store.email, 'me@kbtu.kz');
+    await auth.logout();
+    expect(store.email, isNull);
+  });
 }

@@ -27,7 +27,7 @@ flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build
 - `core/api/` — ApiClient: Uri.https, 10 s timeout, sealed ApiException, 401 signs out
 - repositories behind interfaces; fakes for tests and demo mode
 - storage: shared_preferences (settings), secure storage (token), file cache (last search)
-- `flutter test`: 66 tests — models, error mapping, paging, the join, the auth gate, one widget test per feature
+- `flutter test`: 73 tests — models, error mapping, paging, the join, the auth gate, one widget test per feature
 
 ## Team
 | Area | Owner | Reviewer |
@@ -35,7 +35,7 @@ flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build
 | books, shelf, account, core, tests, release | Ramazan Tanirbergen | — (individual project) |
 
 ## Decisions
-Seventeen one-line decisions with the rejected alternative: [docs/decisions.md](docs/decisions.md). The scope is in [PROPOSAL.md](PROPOSAL.md).
+Eighteen one-line decisions with the rejected alternative: [docs/decisions.md](docs/decisions.md). The scope is in [PROPOSAL.md](PROPOSAL.md).
 
 ## Pre-release checklist
 
@@ -64,7 +64,7 @@ $ dart format .
 Formatted 77 files (0 changed)
 
 $ flutter test
-+66: All tests passed!
++73: All tests passed!
 
 $ sh tool/check_layers.sh
 (nothing)
