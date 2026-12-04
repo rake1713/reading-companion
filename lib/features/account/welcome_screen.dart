@@ -43,7 +43,8 @@ class WelcomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
                 FilledButton(
-                  onPressed: context.read<SettingsModel>().setWelcomeSeen,
+                  onPressed: () =>
+                      context.read<SettingsModel>().setWelcomeSeen(),
                   child: const Text('Get started'),
                 ),
               ],
