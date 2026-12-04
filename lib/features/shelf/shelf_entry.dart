@@ -13,6 +13,7 @@ class ShelfEntry {
     required this.startedAt,
     required this.rating,
     this.review,
+    this.coverId,
   });
 
   final String id;
@@ -24,6 +25,11 @@ class ShelfEntry {
   final DateTime startedAt;
   final int rating;
   final String? review;
+  final int? coverId;
+
+  String? get coverUrl => coverId == null
+      ? null
+      : 'https://covers.openlibrary.org/b/id/$coverId-M.jpg';
 
   bool get isNew => id.isEmpty;
 
@@ -49,6 +55,7 @@ class ShelfEntry {
     totalPages: book.pages ?? 0,
     startedAt: DateTime.now(),
     rating: 0,
+    coverId: book.coverId,
   );
 
   factory ShelfEntry.fromJson(Map<String, dynamic> json) => ShelfEntry(
@@ -61,6 +68,7 @@ class ShelfEntry {
     startedAt: DateTime.parse(read<String>(json, 'startedAt')),
     rating: read<num>(json, 'rating').toInt(),
     review: read<String?>(json, 'review'),
+    coverId: read<num?>(json, 'coverId')?.toInt(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -74,6 +82,7 @@ class ShelfEntry {
     'startedAt': startedAt.toIso8601String(),
     'rating': rating,
     'review': review,
+    'coverId': coverId,
   };
 
   ShelfEntry copyWith({
@@ -93,5 +102,6 @@ class ShelfEntry {
     startedAt: startedAt ?? this.startedAt,
     rating: rating ?? this.rating,
     review: review ?? this.review,
+    coverId: coverId,
   );
 }

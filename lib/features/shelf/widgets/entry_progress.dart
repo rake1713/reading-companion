@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:reading_tracker/features/books/widgets/book_cover.dart';
 import 'package:reading_tracker/features/shelf/entry_with_book.dart';
 
 class EntryProgress extends StatelessWidget {
@@ -18,8 +19,22 @@ class EntryProgress extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(e.title, style: text.titleLarge),
-            Text(e.author),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                BookCover(url: e.coverUrl, width: 56),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(e.title, style: text.titleLarge),
+                      Text(e.author),
+                    ],
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 16),
             LinearProgressIndicator(value: e.progress),
             const SizedBox(height: 8),

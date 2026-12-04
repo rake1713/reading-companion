@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:reading_tracker/features/books/widgets/book_cover.dart';
 import 'package:reading_tracker/features/shelf/shelf_entry.dart';
 
 class EntryTile extends StatelessWidget {
@@ -10,6 +11,7 @@ class EntryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
+      leading: BookCover(url: entry.coverUrl, width: 40),
       title: Text(entry.title),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
