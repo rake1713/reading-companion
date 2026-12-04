@@ -24,6 +24,11 @@ class BooksCache {
     );
   }
 
+  Future<void> delete() async {
+    final file = await _file();
+    if (await file.exists()) await file.delete();
+  }
+
   Future<SavedSearch?> load() async {
     try {
       final file = await _file();

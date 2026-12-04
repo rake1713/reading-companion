@@ -63,8 +63,13 @@ class FakeBookRepository implements BookRepository {
     );
   }
 
+  int forgotten = 0;
+
   @override
   Future<BooksResult?> lastSaved() async => saved;
+
+  @override
+  Future<void> forgetSaved() async => forgotten++;
 
   @override
   Future<BookDetails> getDetails(String id) async {
