@@ -29,19 +29,24 @@ class ShelfModel extends ChangeNotifier {
   }
 
   void clear() {
+    _version++;
     items = const [];
     error = null;
     notifyListeners();
   }
 
+  int _version = 0;
+
   Future<void> load() async {
+    final mine = ++_version;
     loading = true;
     error = null;
     notifyListeners();
     try {
-      items = await _repo.getAll();
+      final fresh = await _repo.getAll();
+      if (mine == _version) items = fresh;
     } on ApiException catch (e) {
-      error = e;
+      if (mine == _version) error = e;
     } finally {
       loading = false;
       notifyListeners();
@@ -68,6 +73,7 @@ class ShelfModel extends ChangeNotifier {
     final existing = findByBook(entry.bookKey);
     if (existing != null) return existing;
     final created = await _repo.create(entry);
+    _version++;
     items = [...items, created];
     notifyListeners();
     return created;
@@ -75,6 +81,7 @@ class ShelfModel extends ChangeNotifier {
 
   Future<ShelfEntry> save(ShelfEntry entry) async {
     final updated = await _repo.update(entry);
+    _version++;
     items = [for (final e in items) e.id == updated.id ? updated : e];
     notifyListeners();
     return updated;
@@ -92,6 +99,7 @@ class ShelfModel extends ChangeNotifier {
 
   Future<void> remove(String id) async {
     await _repo.delete(id);
+    _version++;
     items = [
       for (final e in items)
         if (e.id != id) e,

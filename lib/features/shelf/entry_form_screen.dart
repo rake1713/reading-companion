@@ -55,6 +55,7 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
       startedAt: _startedAt,
       rating: _rating,
       review: review.isEmpty ? null : review,
+      clearReview: review.isEmpty,
     );
     setState(() => _saving = true);
     final shelf = context.read<ShelfModel>();

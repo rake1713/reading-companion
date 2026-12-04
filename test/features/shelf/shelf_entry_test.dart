@@ -72,4 +72,10 @@ void main() {
     expect(withCover.coverUrl, contains('11481354-M.jpg'));
     expect(ShelfEntry.fromJson(withCover.toJson()).coverId, 11481354);
   });
+
+  test('a review can be cleared', () {
+    final entry = ShelfEntry.fromJson({...json, 'review': 'Good'});
+    expect(entry.copyWith(rating: 5).review, 'Good');
+    expect(entry.copyWith(clearReview: true).review, isNull);
+  });
 }

@@ -40,7 +40,10 @@ class BooksModel extends ChangeNotifier {
 
   bool get isStart => query.isEmpty && items.isEmpty;
 
+  int _search = 0;
+
   Future<void> search(String q) async {
+    final mine = ++_search;
     query = q;
     restored = false;
     loading = true;
@@ -50,7 +53,7 @@ class BooksModel extends ChangeNotifier {
     notifyListeners();
     try {
       final result = await _repo.search(q);
-      if (q != query) return;
+      if (mine != _search) return;
       items = result.items;
       itemsQuery = result.query;
       fromCache = result.fromCache;
@@ -60,7 +63,7 @@ class BooksModel extends ChangeNotifier {
       }
       total = result.total;
     } on ApiException catch (e) {
-      if (q != query) return;
+      if (mine != _search) return;
       error = e;
     }
     loading = false;
@@ -70,16 +73,17 @@ class BooksModel extends ChangeNotifier {
   Future<void> loadMore() async {
     if (loading || loadingMore || !hasMore) return;
     final q = query;
+    final mine = _search;
     loadingMore = true;
     moreError = null;
     notifyListeners();
     try {
       final result = await _repo.search(q, offset: items.length);
-      if (q != query) return;
+      if (mine != _search) return;
       items = [...items, ...result.items];
       total = result.total;
     } on ApiException catch (e) {
-      if (q != query) return;
+      if (mine != _search) return;
       moreError = e;
     }
     loadingMore = false;
@@ -102,6 +106,9 @@ class BooksModel extends ChangeNotifier {
   }
 
   void clear() {
+    _search++;
+    loading = false;
+    loadingMore = false;
     query = '';
     items = const [];
     error = null;

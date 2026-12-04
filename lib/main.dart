@@ -78,6 +78,7 @@ Future<void> main() async {
           ),
         ),
         ChangeNotifierProvider(
+          lazy: false,
           create: (_) =>
               token == null ? ShelfModel(shelf) : (ShelfModel(shelf)..load()),
         ),

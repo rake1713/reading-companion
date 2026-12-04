@@ -59,4 +59,14 @@ void main() {
     await auth.logout();
     expect(store.email, isNull);
   });
+
+  test(
+    'the email is saved in lower case, so the shelf owner never splits',
+    () async {
+      final store = FakeSecureStore();
+      final auth = AuthModel(FakeAuthRepository(delay: Duration.zero), store);
+      await auth.login(' Me@KBTU.kz ', 'reading2026');
+      expect(store.email, 'me@kbtu.kz');
+    },
+  );
 }
